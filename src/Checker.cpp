@@ -5,6 +5,7 @@
  */
 #include "Checker.h"
 
+#include "Content.h"
 #include "Level.h"
 #include "Physics.h"
 
@@ -44,7 +45,7 @@ class CheckWorld : public Collider
 public:
     CheckWorld( const Level &level, const std::vector<Stop> &stops ) : m_level( level ), m_stops( stops )
     {
-        m_ice = level.key( "theme" ) == "ice";
+        m_ice = slipperyTheme( level.key( "theme" ) );
     }
 
     bool solid( int cx, int cy ) const override
@@ -76,6 +77,14 @@ public:
     bool oneway( int cx, int cy ) const override { return m_level.at( cx, cy ).m_kind == CellE::PLATFORM; }
 
     bool icy( int cx, int cy ) const override { return m_ice && m_level.at( cx, cy ).m_kind == CellE::TERRAIN_B; }
+
+    bool wind( float x, float y, float &drift, float &up ) const override
+    {
+        Wind w;
+        if ( !m_level.windAt( x, y, w ) ) return false;
+        drift = w.m_x, up = w.m_up;
+        return true;
+    }
 
     bool platformTop( float x0, float x1, float before, float after, float &top ) const override
     {

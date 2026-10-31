@@ -1,7 +1,8 @@
 /**
  * @file WorldBoss.cpp
- * @brief The four bosses: the WARDEN (security mech), the BROODMOTHER (hive queen), the COLOSSUS (crystal giant)
- *        and THE GLOAM (the syndicate's core in a war frame). Each wakes when the hero comes near and fights in
+ * @brief The four bosses by their fighting style (kind 1-4): the walker with missiles and stomps (the SPHINX ENGINE),
+ *        the flier (the STORMCALLER), the slow giant with slams and a beam (the LEVIATHAN) and the hovering final boss
+ *        (THE ECHO); what they call in is their EnemyDef::m_child. Each wakes when the hero comes near and fights in
  *        phases by its health.
  * @author Rene Weller
  */
@@ -169,13 +170,13 @@ void World::stepBoss( Enemy &e, int index, float dt )
         }
         else if ( me.m_state == 3 )
         {
-            // Calls drones.
+            // Calls its helpers (EnemyDef::m_child).
             me.m_anim = "summon";
             gravityWalk( 0 );
             if ( me.m_stateT > 0.6f && me.m_shootT <= 0 )
             {
-                summon( "hoverdrone", me.m_x - 90, me.top() - 30 );
-                summon( "hoverdrone", m_enemies[index].m_x + 90, m_enemies[index].top() - 30 );
+                summon( d.m_child, me.m_x - 90, me.top() - 30 );
+                summon( d.m_child, m_enemies[index].m_x + 90, m_enemies[index].top() - 30 );
                 m_enemies[index].m_shootT = 99;
             }
             if ( m_enemies[index].m_stateT > 1.2f ) m_enemies[index].m_state = 0, m_enemies[index].m_stateT = 0, m_enemies[index].m_shootT = 0;
@@ -217,7 +218,7 @@ void World::stepBoss( Enemy &e, int index, float dt )
             if ( m_enemies[index].m_shootT > 2.0f - 0.4f * phase ) m_enemies[index].m_anim = "spit";
             if ( e.m_stateT > 6.0f - phase && minions() < 3 )
             {
-                summon( "mothling", e.m_x, e.cy() + 30 );
+                summon( d.m_child, e.m_x, e.cy() + 30 );
                 m_enemies[index].m_stateT = 0;
             }
             if ( phase >= 1 && m_enemies[index].m_stateT > 4.0f && GetRandomValue( 0, 60 ) == 0 )
@@ -359,8 +360,8 @@ void World::stepBoss( Enemy &e, int index, float dt )
                 {
                     if ( minions() < 2 )
                     {
-                        summon( "trooper", ax[0], m_hero.m_y );
-                        summon( "trooper", ax[2], m_hero.m_y );
+                        summon( d.m_child, ax[0], m_hero.m_y );
+                        summon( d.m_child, ax[2], m_hero.m_y );
                     }
                     else
                         for ( int k = 0; k < 3; ++k )

@@ -1,8 +1,8 @@
-KIP KEPLER -- Kadett des Leuchtfeuerkorps / Cadet of the Beacon Corps
+KIP KEPLER II: DIE FERNEN BAHNEN / THE FAR LANES
 
 DEUTSCH
 
-Starten: Windows: KipKepler.exe. Linux / Steam Deck: ./KipKepler (auf dem Deck als "Nicht-Steam-Spiel" in Steam
+Starten: Windows: KipKepler2.exe. Linux / Steam Deck: ./KipKepler2 (auf dem Deck als "Nicht-Steam-Spiel" in Steam
 hinzufügen; im Spielmodus läuft es im Vollbild mit 1280 x 800).
 
 Steuerung (auch unter Optionen > Steuerung):
@@ -15,6 +15,12 @@ Steuerung (auch unter Optionen > Steuerung):
   Waffe         Q / E / Mausrad            LB / RB
   Pause         Esc / P                    Start
   Vollbild      F11 / Alt+Enter
+
+Geschichte: Der Lodestar, das erste Leuchtfeuer des Corps, ist erloschen -- Piraten der Hohlen Krone füllen sein
+Licht in Gläser ab. Leutnant Kepler holt die Linsensplitter zurück: in der Wolkenstadt Nimbus, auf dem
+versunkenen Mond Pelagia, in der Glutwüste Kharra und auf der Piratenflotte selbst. Neu: Wind und Aufwinde
+schieben und tragen Kip (in einen Aufwind treten, oben seitlich hinaustreiben), Ventilatorbots blasen ihn weg,
+Ballonbomber werfen von oben. Säure, Lava und Co. kosten Gesundheit statt eines Lebens.
 
 Ziel: Sammle alle Kristalle eines Levels, dann öffnet sich der Ausgang. Schlüsselkarten öffnen Türen derselben
 Farbe, Schalter bewegen Wände, und manche Wände sind gar keine. Schätze bringen Punkte und Credits; mit Credits
@@ -41,13 +47,13 @@ schneller Schuss) und die Deckwache (fährt auf den Plattformen mit).
 Neu in 1.3: Säure, Lava, Plasma und Sole kosten Gesundheit statt eines Lebens -- wer hineinfällt, wird
 herausgeschleudert und kann sich (steuernd) auf ein Ufer retten. Zu tiefe Becken sind dafür flacher geworden.
 
-Spielstände und Einstellungen: %APPDATA%\KipKepler (Windows), ~/.local/share/KipKepler (Linux).
+Spielstände und Einstellungen: %APPDATA%\KipKepler2 (Windows), ~/.local/share/KipKepler2 (Linux).
 Windows warnt beim ersten Start vielleicht ("Der Computer wurde durch Windows geschützt"): "Weitere Informationen"
 > "Trotzdem ausführen" -- das Programm ist nicht signiert.
 
 ENGLISH
 
-Start: Windows: KipKepler.exe. Linux / Steam Deck: ./KipKepler (on the Deck add it to Steam as a "non-Steam game";
+Start: Windows: KipKepler2.exe. Linux / Steam Deck: ./KipKepler2 (on the Deck add it to Steam as a "non-Steam game";
 in game mode it runs fullscreen at 1280 x 800).
 
 Controls (also under Options > Controls):
@@ -60,6 +66,12 @@ Controls (also under Options > Controls):
   Weapon        Q / E / wheel              LB / RB
   Pause         Esc / P                    Start
   Fullscreen    F11 / Alt+Enter
+
+Story: the Lodestar, the Corps' first beacon, has gone dark -- the Hollow Crown's pirates bottle its
+light. Lieutenant Kepler fetches its lens shards back: in the cloud city Nimbus, on the drowned moon Pelagia, in
+the ember wastes of Kharra and on the pirate fleet itself. New: wind and updrafts push and carry Kip (step into an
+updraft, drift out sideways at the top), fan bots blow him away, balloon bombers drop bombs. Acid, lava and the
+rest cost health, not a life.
 
 Goal: collect every crystal of a level to open the exit. Key cards open doors of their colour, switches move walls,
 and some walls are no walls at all. Treasure brings score and credits; the Quartermaster between levels upgrades
@@ -84,6 +96,6 @@ out of the pools), the shard sniper (aims visibly, then one fast shot) and the d
 New in 1.3: acid, lava, plasma and brine cost health instead of a life -- fall in and you are thrown out and can
 steer onto a bank. Pools that were too deep for that are shallower now.
 
-Saves and settings: %APPDATA%\KipKepler (Windows), ~/.local/share/KipKepler (Linux).
+Saves and settings: %APPDATA%\KipKepler2 (Windows), ~/.local/share/KipKepler2 (Linux).
 Windows may warn at the first start ("Windows protected your PC"): "More info" > "Run anyway" -- the program is not
 signed.

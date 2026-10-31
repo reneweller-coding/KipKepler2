@@ -3,10 +3,10 @@
 # its assets, the player's readme and the licence. Built on Ubuntu 22.04 it runs on glibc 2.35 and newer, SteamOS (the
 # Steam Deck) included.
 #
-#   bash Deploy/build_linux.sh [BUILD_DIR]      (default ~/build/kipkepler-release; nice -n 15, four jobs)
+#   bash Deploy/build_linux.sh [BUILD_DIR]      (default ~/build/kipkepler2-release; nice -n 15, four jobs)
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-build="${1:-$HOME/build/kipkepler-release}"
+build="${1:-$HOME/build/kipkepler2-release}"
 version="$(sed -n 's/^project( KipKepler2 VERSION \([0-9.]*\).*/\1/p' "$root/CMakeLists.txt")"
 
 extra=()

@@ -239,6 +239,7 @@ public:
     bool oneway( int cx, int cy ) const override;
     bool icy( int cx, int cy ) const override;
     bool platformTop( float x0, float x1, float before, float after, float &top ) const override;
+    bool wind( float x, float y, float &drift, float &up ) const override;
 
     /**
      * @brief Where a laser fence or a crusher hurts at a moment of its own clock.
@@ -381,6 +382,7 @@ public:
     int         m_teleLock = -1;           ///< the pad the hero arrived on: it waits until he steps off
     bool        m_boss = false;            ///< a boss level
     float       m_hitStop = 0;
+    float                  m_gustX = 0;   ///< fans' gusts on the hero this step (px/s, + right), applied in the next
     int m_loadedPickups = 0, m_loadedEnemies = 0;   ///< the level's own (not dropped or beamed in later)
     int m_noteN = 0;                                ///< steps since the cells and enemies on screen were noted
 

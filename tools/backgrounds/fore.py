@@ -47,11 +47,30 @@ PALS = {
     "foundry_b": dict(body="outline", body2="brown1", rim="crimson1", acc="red1"),
     "citadel_a": dict(body="outline", body2="purple1", rim="magenta1", acc="magenta1"),
     "citadel_b": dict(body="outline", body2="slate1", rim="violet2", acc="purple1"),
+    # part 2
+    "sky_a": dict(body="outline", body2="brown1", rim="tan2", acc="crimson1"),
+    "sky_b": dict(body="outline", body2="purple1", rim="violet2", acc="rose1"),
+    "rig_a": dict(body="outline", body2="olive1", rim="olive2", acc="orange1"),
+    "rig_b": dict(body="outline", body2="brown1", rim="red1", acc="orange1"),
+    "reef_a": dict(body="outline", body2="teal1", rim="teal2", acc="rose1"),
+    "reef_b": dict(body="outline", body2="blue1", rim="purple2", acc="magenta1"),
+    "sunken_a": dict(body="outline", body2="slate1", rim="teal2", acc="cyan1"),
+    "sunken_b": dict(body="outline", body2="blue1", rim="teal1", acc="cyan1"),
+    "dunes_a": dict(body="outline", body2="brown1", rim="tan2", acc="orange1"),
+    "dunes_b": dict(body="outline", body2="purple1", rim="crimson2", acc="orange1"),
+    "vault_a": dict(body="outline", body2="brown1", rim="tan2", acc="yellow1"),
+    "vault_b": dict(body="outline", body2="brown1", rim="yellow2", acc="yellow1"),
+    "wreck_a": dict(body="outline", body2="brown1", rim="red1", acc="crimson1"),
+    "wreck_b": dict(body="outline", body2="slate1", rim="teal1", acc="crimson1"),
+    "crown_a": dict(body="outline", body2="purple1", rim="yellow2", acc="crimson1"),
+    "crown_b": dict(body="outline", body2="purple1", rim="magenta1", acc="magenta1"),
 }
 
 # parallax x, parallax y, y offset per theme (heavier things move a little faster)
 SPECS = {"station": (1.3, 1.15, 0), "hull": (1.3, 1.15, 0), "jungle": (1.25, 1.12, 0), "hive": (1.25, 1.12, 0),
-         "ice": (1.3, 1.15, 0), "crystal": (1.3, 1.15, 0), "foundry": (1.35, 1.18, 0), "citadel": (1.35, 1.18, 0)}
+         "ice": (1.3, 1.15, 0), "crystal": (1.3, 1.15, 0), "foundry": (1.35, 1.18, 0), "citadel": (1.35, 1.18, 0),
+         "sky": (1.3, 1.15, 0), "rig": (1.35, 1.18, 0), "reef": (1.25, 1.12, 0), "sunken": (1.25, 1.12, 0),
+         "dunes": (1.3, 1.15, 0), "vault": (1.3, 1.15, 0), "wreck": (1.3, 1.15, 0), "crown": (1.35, 1.18, 0)}
 
 
 # --------------------------------------------------------------------------------------------------------- painting
@@ -1205,6 +1224,9 @@ def fore_citadel(L, rng, P, v):
 
 THEMES = {"station": fore_station, "hull": fore_hull, "jungle": fore_jungle, "hive": fore_hive, "ice": fore_ice,
           "crystal": fore_crystal, "foundry": fore_foundry, "citadel": fore_citadel}
+# Part 2: each world borrows the silhouettes of the part-1 world closest to it, in its own colours (PALS).
+THEMES.update({"sky": fore_hull, "rig": fore_foundry, "reef": fore_jungle, "sunken": fore_hive, "dunes": fore_ice,
+               "vault": fore_crystal, "wreck": fore_hull, "crown": fore_citadel})
 
 
 # ---------------------------------------------------------------------------------------------------------- build

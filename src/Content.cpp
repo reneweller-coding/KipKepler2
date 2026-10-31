@@ -24,12 +24,14 @@ const WeaponDef Weapons[WeaponCount] = {
     { "seeker", "seeker", 0.65f, 1.3f, 300, 800, 45, 1, 0xFF50D0, 700 },
 };
 
-// id, brain (unused for bosses), family, hp, speed, touch damage, box, score, shot, child, armour
+// id, brain (unused for bosses), family, hp, speed, touch damage, box, score, shot, child, armour. The order is the
+// fighting style (World::stepBoss by kind 1-4): 1 the walker with missiles and stomps, 2 the flier, 3 the slow giant
+// with slams and a beam, 4 the hovering final boss -- not the episode (the SPHINX ENGINE closes episode 3).
 const EnemyDef Bosses[] = {
-    { "warden", BrainE::HEAVY, FamilyE::ROBOT, 70, 80, 25, 60, 78, 5000, "missile", "hoverdrone", false },
-    { "broodmother", BrainE::FLIER, FamilyE::CREATURE, 85, 110, 25, 84, 60, 6000, "acid", "mothling", false },
-    { "colossus", BrainE::CHARGER, FamilyE::ICE, 120, 55, 30, 76, 108, 8000, "shard", "", false },
-    { "gloam", BrainE::GUNSHIP, FamilyE::GLOAM, 160, 130, 30, 68, 84, 12000, "enemy_orb", "trooper", false },
+    { "sphinx", BrainE::HEAVY, FamilyE::ROBOT, 110, 80, 25, 60, 78, 8000, "missile", "scarab", false },
+    { "stormcaller", BrainE::FLIER, FamilyE::ROBOT, 75, 115, 25, 84, 60, 5000, "acid", "gullbot", false },
+    { "leviathan", BrainE::CHARGER, FamilyE::CREATURE, 100, 55, 30, 76, 108, 6500, "shard", "", false },
+    { "echo", BrainE::GUNSHIP, FamilyE::GLOAM, 170, 130, 30, 68, 84, 12000, "enemy_orb", "deckbot", false },
 };
 
 }   // namespace
@@ -63,49 +65,60 @@ const std::vector<EnemyDef> &enemyDefs()
     using B = BrainE;
     using F = FamilyE;
     static const std::vector<EnemyDef> defs = {
-        // Episode 1: the Academy ring's machines gone wrong.
-        { "sweeper", B::WALKER, F::ROBOT, 2, 55, 12, 26, 20, 100, "", "", false },
-        { "sentry", B::SHOOTER, F::ROBOT, 3, 40, 15, 22, 40, 150, "enemy_bolt", "", false },
-        { "hoverdrone", B::FLIER, F::ROBOT, 2, 70, 12, 26, 18, 120, "", "", false },
-        { "turret", B::TURRET, F::ROBOT, 4, 0, 10, 26, 26, 200, "enemy_bolt", "", false },
-        { "sparkmine", B::FLOATER, F::ROBOT, 1, 45, 25, 18, 18, 80, "", "", false },
-        { "rammer", B::CHARGER, F::ROBOT, 5, 60, 20, 34, 28, 250, "", "", false },
-        { "springbot", B::HOPPER, F::ROBOT, 3, 90, 15, 24, 28, 150, "", "", false },
-        { "fabricator", B::SPAWNER, F::ROBOT, 12, 0, 15, 44, 44, 600, "", "hoverdrone", false },
-        // Episode 2: Thessa's wildlife.
-        { "beetle", B::WALKER, F::CREATURE, 4, 50, 15, 30, 22, 150, "", "", true },
-        { "spitter", B::LOBBER, F::CREATURE, 4, 0, 15, 26, 34, 200, "acid", "", false },
-        { "mothling", B::FLIER, F::CREATURE, 2, 85, 12, 26, 20, 120, "", "", false },
-        { "leaper", B::HOPPER, F::CREATURE, 3, 110, 15, 26, 24, 150, "", "", false },
-        { "snapvine", B::DROPPER, F::CREATURE, 3, 0, 20, 24, 30, 180, "", "", false },
-        { "sporepod", B::FLOATER, F::CREATURE, 1, 35, 20, 22, 22, 100, "spore", "", false },
-        { "stalker", B::CHARGER, F::CREATURE, 5, 80, 20, 36, 30, 250, "", "", false },
-        { "hivenest", B::SPAWNER, F::CREATURE, 14, 0, 15, 48, 48, 700, "", "mothling", false },
-        // Episode 3: the comet's ice and crystal life, and the mine's machines.
-        { "crystalcrab", B::WALKER, F::ICE, 4, 65, 15, 30, 20, 150, "", "", false },
-        { "icebat", B::SWOOPER, F::ICE, 2, 170, 15, 26, 20, 150, "", "", false },
-        { "shardling", B::HOPPER, F::ICE, 3, 100, 15, 24, 26, 160, "", "", false },
-        { "cryoturret", B::TURRET, F::ICE, 5, 0, 12, 26, 26, 220, "shard", "", false },
-        { "minerbot", B::SHOOTER, F::ROBOT, 5, 45, 15, 26, 38, 220, "enemy_bolt", "", false },
-        { "burrower", B::BURROWER, F::ICE, 4, 70, 20, 30, 24, 200, "", "", false },
-        { "frostgolem", B::CHARGER, F::ICE, 10, 50, 25, 40, 46, 400, "", "", false },
-        { "wisp", B::FLOATER, F::ICE, 2, 55, 18, 20, 20, 150, "", "", false },
-        // Episode 4: the Gloam's army.
-        { "trooper", B::SHOOTER, F::GLOAM, 5, 55, 15, 24, 42, 250, "enemy_bolt", "", false },
-        { "shieldbot", B::WALKER, F::GLOAM, 6, 45, 18, 30, 36, 300, "", "", true },
-        { "jetpacker", B::GUNSHIP, F::GLOAM, 4, 90, 15, 26, 36, 300, "enemy_bolt", "", false },
-        { "gloamhound", B::CHARGER, F::GLOAM, 5, 95, 20, 36, 26, 280, "", "", false },
-        { "lasereye", B::BEAMER, F::GLOAM, 6, 0, 15, 28, 28, 350, "", "", false },
-        { "blinker", B::BLINKER, F::GLOAM, 4, 0, 15, 24, 36, 350, "enemy_orb", "", false },
-        { "brute", B::HEAVY, F::GLOAM, 12, 35, 25, 40, 50, 500, "grenade", "", false },
-        { "riftgate", B::SPAWNER, F::GLOAM, 18, 0, 15, 48, 64, 900, "", "trooper", false },
-        // The third round: one new way of fighting per episode (after the blocks of eight, with their episode).
-        { "mirrorbot", B::MIRROR, F::ROBOT, 4, 35, 15, 24, 40, 260, "enemy_bolt", "", false, 1 },
-        { "brineeel", B::EEL, F::CREATURE, 3, 0, 20, 30, 22, 220, "", "", false, 2 },
-        { "shardsniper", B::SNIPER, F::ICE, 4, 30, 18, 24, 40, 280, "shard", "", false, 3 },
-        { "deckguard", B::RIDER, F::GLOAM, 6, 45, 15, 24, 42, 320, "enemy_bolt", "", false, 4 },
+        // Episode 1: Nimbus Skyharbor -- sky pirates' machines and the storm.
+        { "deckhand", B::WALKER, F::ROBOT, 2, 55, 12, 26, 20, 100, "", "", false },
+        { "skygunner", B::SHOOTER, F::ROBOT, 3, 40, 15, 22, 40, 150, "enemy_bolt", "", false },
+        { "gullbot", B::FLIER, F::ROBOT, 2, 75, 12, 26, 20, 120, "", "", false },
+        { "stormbuoy", B::FLOATER, F::ROBOT, 1, 45, 25, 20, 20, 80, "", "", false },
+        { "ballooner", B::BOMBER, F::ROBOT, 3, 60, 12, 22, 22, 200, "grenade", "", false },
+        { "cargoclaw", B::CHARGER, F::ROBOT, 5, 60, 20, 34, 28, 250, "", "", false },
+        { "ropemonkey", B::HOPPER, F::CREATURE, 3, 100, 15, 26, 24, 150, "", "", false },
+        { "nestbarge", B::SPAWNER, F::ROBOT, 12, 0, 15, 44, 44, 600, "", "gullbot", false },
+        // Episode 2: Pelagia's reef life and the pirates' divers.
+        { "shellcrab", B::WALKER, F::CREATURE, 4, 50, 15, 30, 22, 150, "", "", true },
+        { "squirter", B::LOBBER, F::CREATURE, 4, 0, 15, 26, 34, 200, "acid", "", false },
+        { "jellyfloat", B::FLIER, F::CREATURE, 2, 70, 12, 26, 18, 120, "", "", false },
+        { "urchin", B::DROPPER, F::CREATURE, 3, 0, 20, 24, 30, 180, "", "", false },
+        { "puffer", B::FLOATER, F::CREATURE, 1, 35, 20, 18, 18, 100, "spore", "", false },
+        { "sharkbot", B::CHARGER, F::ROBOT, 5, 85, 20, 36, 30, 250, "", "", false },
+        { "diver", B::SHOOTER, F::ROBOT, 4, 45, 15, 26, 38, 200, "enemy_bolt", "", false },
+        { "clamhatch", B::SPAWNER, F::CREATURE, 14, 0, 15, 48, 48, 700, "", "jellyfloat", false },
+        // Episode 3: Kharra's desert creatures and the founders' old guards.
+        { "scarab", B::WALKER, F::CREATURE, 4, 60, 15, 30, 20, 150, "", "", false },
+        { "vulturebot", B::SWOOPER, F::ROBOT, 2, 160, 15, 26, 20, 150, "", "", false },
+        { "sandhopper", B::HOPPER, F::CREATURE, 3, 100, 15, 24, 26, 160, "", "", false },
+        { "sunturret", B::TURRET, F::ROBOT, 5, 0, 12, 26, 26, 220, "enemy_orb", "", false },
+        { "tombguard", B::WALKER, F::ROBOT, 6, 45, 18, 30, 36, 300, "", "", true },
+        { "sandshark", B::BURROWER, F::CREATURE, 4, 75, 20, 30, 24, 200, "", "", false },
+        { "jackal", B::CHARGER, F::ROBOT, 5, 95, 20, 36, 26, 280, "", "", false },
+        { "obelisk", B::SPAWNER, F::ROBOT, 16, 0, 15, 48, 64, 800, "", "scarab", false },
+        // Episode 4: the Hollow Crown's automaton crews, taken over by the Echo.
+        { "deckbot", B::WALKER, F::GLOAM, 5, 55, 15, 24, 42, 220, "", "", false },
+        { "musketeer", B::SHOOTER, F::GLOAM, 5, 50, 15, 24, 42, 250, "enemy_bolt", "", false },
+        { "parrotbot", B::FLIER, F::GLOAM, 3, 90, 12, 26, 18, 150, "", "", false },
+        { "cannoneer", B::HEAVY, F::GLOAM, 12, 35, 25, 40, 50, 500, "grenade", "", false },
+        { "jetcorsair", B::GUNSHIP, F::GLOAM, 4, 90, 15, 26, 36, 300, "enemy_bolt", "", false },
+        { "phantom", B::BLINKER, F::GLOAM, 4, 0, 15, 24, 36, 350, "enemy_orb", "", false },
+        { "echoeye", B::BEAMER, F::GLOAM, 6, 0, 15, 28, 28, 350, "", "", false },
+        { "brig", B::SPAWNER, F::GLOAM, 18, 0, 15, 44, 44, 900, "", "deckbot", false },
+        // One kind per episode that fights in its own way (after the blocks of eight, with their episode).
+        { "fanbot", B::GUSTER, F::ROBOT, 4, 0, 10, 26, 26, 220, "", "", false, 1 },
+        { "tidebiter", B::EEL, F::CREATURE, 3, 0, 20, 30, 22, 220, "", "", false, 2 },
+        { "sunsniper", B::SNIPER, F::ROBOT, 4, 30, 18, 24, 40, 280, "shard", "", false, 3 },
+        { "riggerbot", B::RIDER, F::GLOAM, 6, 45, 15, 24, 42, 320, "enemy_bolt", "", false, 4 },
+        { "deflector", B::MIRROR, F::GLOAM, 5, 35, 15, 24, 40, 300, "enemy_bolt", "", false, 4 },
     };
     return defs;
+}
+
+bool slipperyTheme( const std::string &theme )
+{
+    return theme == "sunken";
+}
+
+bool hotTheme( const std::string &theme )
+{
+    return theme == "rig" || theme == "vault" || theme == "crown";
 }
 
 int episodeOf( const EnemyDef &d )

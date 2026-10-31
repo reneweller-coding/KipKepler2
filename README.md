@@ -1,19 +1,24 @@
-# KIP KEPLER
+# KIP KEPLER II: THE FAR LANES
 
-A 2D action platformer in HD pixel art: Kip Kepler, the most junior cadet of the Beacon Corps, collects the shards
-of four shattered beacons across four episodes of nine levels each -- crystals open the exit, key cards open doors,
-switches move walls, fake walls hide secrets, and nine science-fiction weapons (bought up at the Quartermaster
-between levels) deal with what lives there. Four bosses, a secret level per episode behind a hidden warp, the
-Commodore's radio messages (spoken, German and English), 36 enemy kinds, logbook pages, a bestiary, medals, 40 awards, high scores,
-New Game+, boss rush, time trials against your own ghost, daily and custom challenges, a pause map, a quick save in the
-middle of a level, an assist mode, colour help, large text, a performance display and a level editor with a death
-map. In the spirit of the early-90s shareware jump-and-runs, with its own world, levels and characters. Windows,
-Linux and the Steam Deck.
+The second 2D action platformer of Kip Kepler in HD pixel art. Half a year after the Gloam fell, Lieutenant Kepler
+flies to the rim of the Spiral: the Lodestar, the first beacon of the Corps, has gone dark -- its light stolen,
+bottled and sold by the Hollow Crown, a fleet of salvage pirates under Captain Vesper Quill. Four new worlds of nine
+levels each (Nimbus Skyharbor in the clouds of a gas giant, Pelagia the drowned moon, the ember wastes of Kharra and
+the Hollow Crown's fleet itself), a secret level per episode, 37 new enemy kinds and four new bosses (the
+Stormcaller, the Leviathan, the Sphinx Engine and the Echo), wind and updrafts that push and carry Kip, pools that
+cost health instead of a life, new music, story pictures and the Commodore's radio messages (German and English).
+Everything part 1 has stays: weapons and the Quartermaster, medals, awards, the logbook and bestiary, high scores,
+New Game+, boss rush, time trials, challenges, the pause map, quick save, the assist mode and the level editor.
+Windows, Linux and the Steam Deck.
+
+Part 2 grew out of part 1 (G:\Tools\Games\KipKepler, 1.3.0): the same engine, checker, autopilot and generators;
+part 1's sprite models and tile painters draw part 2's enemies and worlds in new colours (tools/sprites/models/
+_derive.py, tools/tiles/reskin.py), the levels are built by tools/levels/gen2.py and checked by KeplerTool.
 
 ## Build
 
-    .\build.ps1                 # Windows, MSVC: bin\msvc\KipKepler.exe and bin\msvc\KeplerTool.exe
-    bash Deploy/build_linux.sh  # Linux / Steam Deck (WSL Ubuntu 22.04, GCC 12): dist/KipKepler-<v>-linux-x86_64.tar.gz
+    .\build.ps1                 # Windows, MSVC: bin\msvc\KipKepler2.exe and bin\msvc\KeplerTool.exe
+    bash Deploy/build_linux.sh  # Linux / Steam Deck (WSL Ubuntu 22.04, GCC 12): dist/KipKepler2-<v>-linux-x86_64.tar.gz
     .\Deploy\build_release.ps1  # both packages into dist/
 
 C++20 on raylib 5.5 (its sources in third_party/raylib, no download). The game reads assets/ beside the program, else
@@ -27,7 +32,7 @@ weapons, Esc/P pause, F11 or Alt+Enter fullscreen. Gamepad / Steam Deck: stick o
 alt fire, LB/RB weapons, Start pause. On the Deck
 (`SteamDeck=1`) the game runs fullscreen at 1280 x 800 (640 x 400 virtual pixels).
 
-The saves and settings live in %APPDATA%\KipKepler (Linux: ~/.local/share/KipKepler).
+The saves and settings live in %APPDATA%\KipKepler2 (Linux: ~/.local/share/KipKepler2).
 
 ## Layout
 
@@ -38,19 +43,19 @@ The saves and settings live in %APPDATA%\KipKepler (Linux: ~/.local/share/KipKep
 | src/Bot.* | the autopilot (title demo, `--autotest`) on the checker's graph |
 | src/tool/ | KeplerTool: `check` (reachability with the hero's own physics), `checkall`, `render` (CPU picture of a level) |
 | docs/DESIGN.md | the contract between engine and generators: pixels, physics, the level format, sheets, tiles, sounds |
-| docs/LEVELS.md | the plan of the 36 levels and the rules of level design |
+| docs/LEVELS.md | part 2's worlds, levels and how gen2.py builds them |
 | tools/ | the asset generators (Python): common/palette.py, sprites/ (a signed-distance-field baker: 3D parts -> pixel art), tiles/, backgrounds/, sfx/, fonts/, ui/, music/ (ACE-Step via the AudioGenerator), story/ (FLUX stills, pixelated), voices/ (Qwen3-TTS), sfx/make_ambience.py; gpu_queue.py runs the GPU jobs one after another when the GPU is free; autotest_all.py runs the autopilot over all 40 levels |
 | assets/ | what the game reads: levels, sprites, tiles, bg, sound, music, fonts, ui, text |
 
 ## Test options
 
-    KipKepler --level FILE | --episode N --stage M      play a level directly
-    KipKepler --shot OUT.png [--at X,Y] [--warm S] [--hold rljfu] [--weapons]   a picture after S seconds (tiles for --at)
-    KipKepler --menu title|main|episodes|levels|shop|options|difficulty|story|tally|pause|map|extras|awards|logbook|bestiary|challenge|radio --shot OUT.png
-    KipKepler --autotest REPORT [--limit S] [--level FILE | --episode N]   the autopilot: no window, no sound, processor only
-    KipKepler --demo --perf --seconds S                                    the demo with the performance log, hidden, ended after S
-    KipKepler --help-look                                                  colour help and large text on (pictures; settings untouched)
-    KipKepler --editor FILE                                                the level editor on a file
-    KipKepler --mute --windowed --w W --h H --lang de|en --difficulty 0-2
+    KipKepler2 --level FILE | --episode N --stage M      play a level directly
+    KipKepler2 --shot OUT.png [--at X,Y] [--warm S] [--hold rljfu] [--weapons]   a picture after S seconds (tiles for --at)
+    KipKepler2 --menu title|main|episodes|levels|shop|options|difficulty|story|tally|pause|map|extras|awards|logbook|bestiary|challenge|radio --shot OUT.png
+    KipKepler2 --autotest REPORT [--limit S] [--level FILE | --episode N]   the autopilot: no window, no sound, processor only
+    KipKepler2 --demo --perf --seconds S                                    the demo with the performance log, hidden, ended after S
+    KipKepler2 --help-look                                                  colour help and large text on (pictures; settings untouched)
+    KipKepler2 --editor FILE                                                the level editor on a file
+    KipKepler2 --mute --windowed --w W --h H --lang de|en --difficulty 0-2
     KeplerTool check LEVEL [overview.png] | checkall DIR | render LEVEL OUT.png [scale | x y w h]
     KeplerTool deaths LEVEL deaths.txt OUT.png [scale]                    a level with its knockouts (the death map)

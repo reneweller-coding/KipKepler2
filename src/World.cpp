@@ -344,9 +344,6 @@ bool World::load( const std::string &path, Progress &progress, std::string &erro
             assets().sheet( e.m_def->m_id );
             if ( e.m_def->m_child && *e.m_def->m_child ) assets().sheet( e.m_def->m_child );
         }
-        // What the bosses call in.
-        if ( m_boss )
-            for ( const char *s : { "hoverdrone", "mothling", "trooper" } ) assets().sheet( s );
     }
     // Two takes of each piece: the levels alternate them.
     std::string cue = L.key( "music", "" );
@@ -531,7 +528,15 @@ bool World::oneway( int cx, int cy ) const
 
 bool World::icy( int cx, int cy ) const
 {
-    return m_theme == "ice" && m_level.inside( cx, cy ) && m_level.at( cx, cy ).m_kind == CellE::TERRAIN_B;
+    return slipperyTheme( m_theme ) && m_level.inside( cx, cy ) && m_level.at( cx, cy ).m_kind == CellE::TERRAIN_B;
+}
+
+bool World::wind( float x, float y, float &drift, float &up ) const
+{
+    Wind w;
+    if ( !m_level.windAt( x, y, w ) ) return false;
+    drift = w.m_x, up = w.m_up;
+    return true;
 }
 
 bool World::platformTop( float x0, float x1, float before, float after, float &top ) const
@@ -913,6 +918,9 @@ void World::stepHero( float dt, const Controls &c )
             if ( m_level.inside( cx, row ) && m_level.at( cx, row ).m_kind == CellE::CONVEYOR )
                 m_hero.m_pushX = m_level.at( cx, row ).m_aux ? 90.0f : -90.0f;
     }
+    // Fans blow him along, on the ground and in the air.
+    m_hero.m_pushX += m_gustX;
+    m_gustX = 0;
     float vyBefore = m_hero.m_vy;
     kepler::stepHero( m_hero, in, *this, dt );
     if ( in.m_dir ) m_face = in.m_dir;
@@ -996,7 +1004,7 @@ void World::stepHero( float dt, const Controls &c )
                 effect( "splash", m_hero.m_x, std::floor( ( m_hero.m_y - 8 ) / T ) * T + 8 );
                 burst( m_hero.m_x, m_hero.m_y - 8, 16, { 160, 255, 120, 255 }, 160 );
                 sfx( "splash" );
-                bool  hot = m_theme == "foundry" || m_theme == "station" || m_theme == "hull" || m_theme == "citadel";
+                bool  hot = hotTheme( m_theme );
                 float ahead = m_hero.m_vx != 0 ? ( m_hero.m_vx > 0 ? 1.0f : -1.0f ) : (float)m_face;
                 hurtHero( hot ? 30.0f : 20.0f, m_hero.m_x + ahead * 10, "liquid" );
                 if ( m_dead ) return;

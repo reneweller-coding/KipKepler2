@@ -1,22 +1,23 @@
-name      The Gloam
-name.de   Das Gloam
-theme     citadel
+# e4l9 -- part 1's e4l9 arena for part 2 (tools/levels/bosses2.py)
+name      The Echo
+name.de   Das Echo
+theme     crown
 tint      3
-bg        citadel_b
-music     e4_citadel
+bg        crown_b
+music     e4_crown
 bossmusic boss_e4
 dark      0.35
 par       240
-legend !  boss gloam
-legend b  enemy trooper left
-legend i  enemy blinker
-legend j  enemy jetpacker
-legend z  enemy lasereye
+legend !  boss echo
+legend b  enemy musketeer left
+legend i  enemy phantom
+legend j  enemy jetcorsair
+legend z  enemy echoeye
 legend L  light magenta 7
-legend l  light violet 6
+legend l  light orange 6
 legend o  power overdrive
-legend n  sign sign.e4l9.core
-legend Y  lore e4l9_error_log
+legend n  sign sign.e4l9.boss
+legend Y  lore e4l9_page
 map
 ##########################################################################################################
 ##########################################################################################################

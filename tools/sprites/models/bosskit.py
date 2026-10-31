@@ -194,6 +194,8 @@ def noise(c, freq, seed):
 # ---------------------------------------------------------------------------------------------------------- arena preview
 
 THEMES = {"warden": "station", "broodmother": "hive", "colossus": "crystal", "gloam": "citadel"}
+# Part 2's bosses on their own worlds (the sheet names of the derived models).
+THEMES.update({"sphinx": "vault", "stormcaller": "sky", "leviathan": "sunken", "echo": "crown"})
 
 
 def _layers(theme, w, h, floor_y, camx=40):

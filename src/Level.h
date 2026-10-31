@@ -46,6 +46,14 @@ struct Cell
     uint8_t m_aux = 0;          ///< toggle: group (bits 0-2) + 8 when solid while the group is ON; conveyor: 1 = right
     bool    m_interior = false; ///< the back wall shows behind it (else the sky)
     bool    m_secret = false;   ///< `?`: touching it counts a secret
+    uint8_t m_wind = 0;         ///< 1 + index into Level::m_winds: a wind or updraft cell (0: still air)
+};
+
+/** @brief A wind: what it does to the hero in its cells. */
+struct Wind
+{
+    float m_x = 0;    ///< drift in px/s (+ right), added to his own speed
+    float m_up = 0;   ///< updraft: he rises towards this speed in px/s instead of falling
 };
 
 /** @brief Something placed by the map that is not a plain cell: pickups, enemies, objects. */
@@ -86,6 +94,14 @@ public:
      */
     bool hurts( float l, float t, float r, float b, bool &liquid ) const;
 
+    /**
+     * @brief The wind at a point (the cell it lies in).
+     * @param[in]  x, y  the point in pixels
+     * @param[out] w     the wind there
+     * @return whether there is wind
+     */
+    bool windAt( float x, float y, Wind &w ) const;
+
     /** @brief The 8-bit neighbour mask of a cell for the terrain sheets (docs/DESIGN.md "Tile sets"). */
     uint8_t terrainMask( int x, int y ) const;
     /** @brief The 8-bit neighbour mask of a cell for the back-wall sheet. */
@@ -107,6 +123,7 @@ public:
     std::vector<Spawn>                 m_spawns; ///< in map order (row by row)
     std::map<std::string, std::string> m_keys;   ///< name, theme, bg, music, dark, par, gravity, tint ...
     int                                m_crystals = 0; ///< how many crystals the map has
+    std::vector<Wind>                  m_winds;        ///< the legend's winds (Cell::m_wind - 1)
 };
 
 /** @brief Splits a line into words at spaces and tabs. */

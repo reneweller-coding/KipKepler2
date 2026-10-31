@@ -361,7 +361,7 @@ std::vector<std::string> App::bestiaryIds() const
     for ( int ep = 1; ep <= 4; ++ep )
         for ( const EnemyDef &d : enemyDefs() )
             if ( episodeOf( d ) == ep ) ids.push_back( d.m_id );
-    for ( const char *b : { "warden", "broodmother", "colossus", "gloam" } ) ids.push_back( b );
+    for ( const char *b : { "stormcaller", "leviathan", "sphinx", "echo" } ) ids.push_back( b );
     return ids;
 }
 

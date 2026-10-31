@@ -20,16 +20,13 @@ sys.path.insert(0, str(HERE))
 
 MODELS = ["hero", "items", "objects", "shots", "fx"]
 # episode 1 and 2 enemies
-MODELS += ["sweeper", "sentry", "hoverdrone", "turret", "sparkmine", "rammer", "springbot", "fabricator"]
-MODELS += ["beetle", "spitter", "mothling", "leaper", "snapvine", "sporepod", "stalker", "hivenest"]
-# episode 3 enemies
-MODELS += ["crystalcrab", "icebat", "shardling", "cryoturret", "minerbot", "burrower", "frostgolem", "wisp"]
-# episode 4 enemies
-MODELS += ["trooper", "shieldbot", "jetpacker", "gloamhound", "lasereye", "blinker", "brute", "riftgate"]
-# bosses
-MODELS += ["warden", "broodmother", "colossus", "gloam"]
-# The third round: one new way of fighting per episode.
-MODELS += ["mirrorbot", "brineeel", "shardsniper", "deckguard"]
+# Part 2: every enemy and boss is one of part 1's models in its world's colours (models/_derive.py).
+MODELS += ["deckhand", "skygunner", "gullbot", "stormbuoy", "ballooner", "cargoclaw", "ropemonkey", "nestbarge"]
+MODELS += ["fanbot", "shellcrab", "squirter", "jellyfloat", "urchin", "puffer", "sharkbot", "diver"]
+MODELS += ["clamhatch", "tidebiter", "scarab", "vulturebot", "sandhopper", "sunturret", "tombguard", "sandshark"]
+MODELS += ["jackal", "obelisk", "sunsniper", "deckbot", "musketeer", "parrotbot", "cannoneer", "jetcorsair"]
+MODELS += ["phantom", "echoeye", "brig", "riggerbot", "deflector", "sphinx", "stormcaller", "leviathan"]
+MODELS += ["echo"]
 
 
 def _below_normal():

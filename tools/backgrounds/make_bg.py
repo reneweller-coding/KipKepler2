@@ -1,4 +1,4 @@
-"""Makes Kip Kepler's parallax backgrounds: assets/bg/<name>/layer0-3.png (+ glow masks) and bg.txt, plus previews
+"""Makes Kip Kepler II's parallax backgrounds: assets/bg/<name>/layer0-3.png (+ glow masks) and bg.txt, plus previews
 in work/bg/.
 
     python tools/backgrounds/make_bg.py                 # all 16
@@ -21,14 +21,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bgkit  # noqa: E402
 import fore  # noqa: E402
-import scenes_e1  # noqa: E402
-import scenes_e2  # noqa: E402
-import scenes_e3  # noqa: E402
-import scenes_e4  # noqa: E402
+import scenes_k2  # noqa: E402
 
-SCENES = {}
-for mod in (scenes_e1, scenes_e2, scenes_e3, scenes_e4):
-    SCENES.update(mod.SCENES)
+# Part 2's eight worlds (part 1's scenes_e1-e4 stay as the library they were built with).
+SCENES = dict(scenes_k2.SCENES)
 
 
 def make(name, previews=True):

@@ -1,246 +1,38 @@
 {
- "name": "Kip Kepler",
- "style": "instrumental video game soundtrack, retro science fiction platformer, modern synthwave with chiptune colour, catchy melodies",
- "key": "C major",
- "bpm": 112,
- "timesig": "4",
- "takes": 2,
- "format": "flac",
- "seed": 7311,
- "cues": [
-  {
-   "id": "title",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 112,
-   "key": "A minor",
-   "style": "main title theme of a cheerful retro science fiction platformer, catchy heroic synth lead melody, punchy drums, bright arpeggios, synthwave meets chiptune, adventurous and upbeat",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e1_station",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 118,
-   "key": "C major",
-   "style": "bouncy electro funk in a space academy, playful slap synth bass, crisp drum machine, sparkling arpeggios, clean retro future, curious and upbeat",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e1_hull",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 108,
-   "key": "D minor",
-   "style": "floating spacewalk outside a space station, dreamy synthwave arpeggios, wide pads, steady driving kick, starlight bells, a little lonely but adventurous",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e2_jungle",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 116,
-   "key": "E minor",
-   "style": "exotic alien jungle adventure, tribal hand drums, marimba and kalimba melody, warm synth pads, playful flute-like lead, lush and lively",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e2_hive",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 100,
-   "key": "F minor",
-   "style": "mysterious insect hive caves, pulsing organic synth bass, clicking percussion, eerie bubbling textures, tense but groovy",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e3_ice",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 112,
-   "key": "B minor",
-   "style": "frozen comet mines, crystalline bell melody, icy shimmering pads, steady electronic beat, cold and bright",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e3_crystal",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 104,
-   "key": "G major",
-   "style": "glittering crystal caverns, glassy arpeggios, music box like lead, soft deep bass, sense of wonder and discovery",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e4_foundry",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 126,
-   "key": "C minor",
-   "style": "industrial forge of a giant warship, heavy distorted synth bass, metallic hammering percussion, urgent driving rhythm, fiery",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e4_citadel",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 122,
-   "key": "F sharp minor",
-   "style": "dark neon fortress of an evil machine syndicate, menacing cyberpunk arpeggios, deep sub bass, tense synth brass, sinister and fast",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "boss",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 140,
-   "key": "D minor",
-   "style": "intense boss battle of a retro science fiction platformer, aggressive fast synth lead, pounding drums, driving bass ostinato, epic and urgent",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "shop",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 96,
-   "key": "F major",
-   "style": "relaxed space quartermaster shop, smooth lounge funk, electric piano, soft bass groove, laid back and friendly",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "story",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 80,
-   "key": "A minor",
-   "style": "calm atmospheric space story interlude, gentle synth pads, soft piano, distant stars, hopeful",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "ending",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 110,
-   "key": "C major",
-   "style": "triumphant victory ending theme of a retro science fiction platformer, joyful heroic synth melody, big drums, celebratory",
-   "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "tally",
-   "type": "oneshot",
-   "bars": 4,
-   "bpm": 120,
-   "key": "C major",
-   "style": "short cheerful level complete victory fanfare jingle, bright synth brass and arpeggio",
-   "hint": "instrumental, short jingle, ends cleanly"
-  },
-  {
-   "id": "e1_station_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 132,
-   "key": "C minor",
-   "style": "intense action version of a bouncy electro funk space academy theme, fast drum machine, urgent slap bass, alarm synth stabs, energetic",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e1_hull_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 128,
-   "key": "D minor",
-   "style": "intense spacewalk battle, driving synthwave arpeggios, pounding kick, heroic lead, urgent",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e2_jungle_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 132,
-   "key": "E minor",
-   "style": "intense exotic jungle chase, fast tribal drums, marimba runs, aggressive synth bass, urgent and wild",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e2_hive_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 126,
-   "key": "F minor",
-   "style": "intense insect hive battle, aggressive pulsing organic bass, rattling percussion, tense swarming textures",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e3_ice_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 130,
-   "key": "B minor",
-   "style": "intense frozen mine battle, fast electronic beat, sharp crystalline stabs, cold driving bass",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e3_crystal_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 124,
-   "key": "G minor",
-   "style": "intense crystal cavern fight, fast glassy arpeggios, heavy drums, shimmering urgent lead",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e4_foundry_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 140,
-   "key": "C minor",
-   "style": "intense industrial warship battle, distorted synth bass, metallic hammering drums, furious and fast",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "e4_citadel_fight",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 138,
-   "key": "F sharp minor",
-   "style": "intense dark neon fortress battle, menacing fast cyberpunk arpeggios, heavy drums, sinister synth brass",
-   "hint": "instrumental video game battle music, loopable, high constant energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "boss_e1",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 142,
-   "key": "D minor",
-   "style": "epic boss battle against a giant security robot in a space station, heavy industrial drums, alarm synths, heroic synth lead",
-   "hint": "instrumental video game boss battle music, loopable, very high energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "boss_e2",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 138,
-   "key": "E minor",
-   "style": "epic boss battle against a giant insect queen in a hive, tribal war drums, buzzing synth swarm, dark choir pads",
-   "hint": "instrumental video game boss battle music, loopable, very high energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "boss_e3",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 136,
-   "key": "B minor",
-   "style": "epic boss battle against a crystal giant in a frozen cavern, massive drums, glassy crystalline lead, icy pads",
-   "hint": "instrumental video game boss battle music, loopable, very high energy, no intro, no ending, no vocals"
-  },
-  {
-   "id": "boss_e4",
-   "type": "loop",
-   "bars": 32,
-   "bpm": 146,
-   "key": "F sharp minor",
-   "style": "final boss battle against a cold machine god, dark epic orchestra hits, aggressive synths, choir, relentless drums",
-   "hint": "instrumental video game boss battle music, loopable, very high energy, no intro, no ending, no vocals"
-  }
- ]
+  "name": "Kip Kepler II",
+  "style": "instrumental video game soundtrack, retro science fiction platformer, modern synthwave with chiptune colour, catchy melodies",
+  "key": "C major",
+  "bpm": 112,
+  "timesig": 4,
+  "takes": 2,
+  "format": "flac",
+  "seed": 8423,
+  "cues": [
+    {"id": "title", "type": "loop", "bars": 32, "bpm": 114, "key": "D minor", "style": "main title theme of a cheerful retro science fiction platformer sequel, soaring heroic synth lead melody, punchy drums, bright arpeggios, a touch of swashbuckling pirate adventure, synthwave meets chiptune, adventurous and upbeat", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e1_sky", "type": "loop", "bars": 32, "bpm": 116, "key": "G major", "style": "breezy cloud harbour floating above a gas giant, airy synth flute melody, plucked arpeggios, light shuffling drum machine, wind chimes, sunny and free like sailing in the sky", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e1_rig", "type": "loop", "bars": 32, "bpm": 110, "key": "E minor", "style": "rusty gas mining rigs in a storm, clanking mechanical percussion, pumping synth bass, distant thunder pads, determined steampunk electro groove", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e2_reef", "type": "loop", "bars": 32, "bpm": 104, "key": "A major", "style": "colourful coral reef on an ocean moon, bubbly synth marimba melody, watery chorus pads, gentle reggae tinged groove, playful and sunny", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e2_sunken", "type": "loop", "bars": 32, "bpm": 96, "key": "C sharp minor", "style": "drowned ancient city in deep water, slow mysterious synth bells, deep pulsing bass, sonar pings, dark shimmering pads, curious and eerie", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e3_dunes", "type": "loop", "bars": 32, "bpm": 112, "key": "D minor", "style": "sun scorched alien desert, exotic scale synth lead, hand drums and shakers, hot shimmering pads, desert caravan adventure with a retro future beat", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e3_vault", "type": "loop", "bars": 32, "bpm": 100, "key": "F minor", "style": "ancient golden temple vaults full of traps, mysterious plucked synth harp, deep ritual drums, echoing chimes, tense treasure hunter mood", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e4_wreck", "type": "loop", "bars": 32, "bpm": 124, "key": "B minor", "style": "space pirate scrap fleet in a nebula, rowdy synth sea shanty melody, stomping drums, gritty bass, accordion like synth, swashbuckling and fast", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e4_crown", "type": "loop", "bars": 32, "bpm": 120, "key": "G minor", "style": "gaudy throne halls of a pirate flagship powered by stolen starlight, glittering harpsichord like synth, dark cyber bass, regal brass stabs, sinister and grand", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "boss", "type": "loop", "bars": 32, "bpm": 140, "key": "D minor", "style": "intense boss battle of a retro science fiction platformer, aggressive fast synth lead, pounding drums, driving bass, heroic and urgent", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "shop", "type": "loop", "bars": 32, "bpm": 94, "key": "B flat major", "style": "relaxed starship quartermaster shop, smooth lounge funk, electric piano, soft bass groove, a wink of calypso, laid back and friendly", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "story", "type": "loop", "bars": 32, "bpm": 78, "key": "E minor", "style": "calm atmospheric space story interlude, gentle synth pads, soft piano, distant lighthouse beams over far stars, wistful and hopeful", "hint": "instrumental video game background music, loopable, calm and steady, no intro, no ending, no vocals, no drums"},
+    {"id": "ending", "type": "loop", "bars": 32, "bpm": 112, "key": "D major", "style": "triumphant victory ending theme of a retro science fiction platformer sequel, joyful heroic synth melody, big drums, sparkling arpeggios, a little pirate swagger, celebratory", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "tally", "type": "oneshot", "bars": 4, "bpm": 120, "key": "D major", "style": "short cheerful level complete victory fanfare jingle, bright synth brass and arpeggio", "hint": "instrumental video game jingle, short, no vocals"},
+    {"id": "e1_sky_fight", "type": "loop", "bars": 32, "bpm": 130, "key": "G minor", "style": "intense sky harbour battle against air pirates, fast drum machine, urgent airy synth lead, gusting arpeggios, heroic", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e1_rig_fight", "type": "loop", "bars": 32, "bpm": 132, "key": "E minor", "style": "intense battle on a stormy gas rig, pounding mechanical drums, distorted pumping bass, thunder stabs, urgent", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e2_reef_fight", "type": "loop", "bars": 32, "bpm": 128, "key": "A minor", "style": "intense coral reef chase, fast bubbly marimba runs, driving drums, aggressive synth bass, urgent and splashy", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e2_sunken_fight", "type": "loop", "bars": 32, "bpm": 124, "key": "C sharp minor", "style": "intense battle in a drowned city, heavy pulsing bass, sonar stabs, fast dark percussion, tense deep sea danger", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e3_dunes_fight", "type": "loop", "bars": 32, "bpm": 132, "key": "D minor", "style": "intense desert battle in a sandstorm, fast hand drums and electronic beat, exotic urgent synth lead, gritty bass", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e3_vault_fight", "type": "loop", "bars": 32, "bpm": 126, "key": "F minor", "style": "intense temple trap chase, pounding ritual drums, fast plucked synth runs, sinister brass, urgent", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e4_wreck_fight", "type": "loop", "bars": 32, "bpm": 142, "key": "B minor", "style": "intense space pirate boarding battle, fast stomping drums, furious synth shanty lead, gritty distorted bass", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "e4_crown_fight", "type": "loop", "bars": 32, "bpm": 138, "key": "G minor", "style": "intense battle in a pirate flagship throne hall, menacing fast harpsichord synth arpeggios, heavy drums, regal sinister brass", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "boss_e1", "type": "loop", "bars": 32, "bpm": 142, "key": "G minor", "style": "epic boss battle against a giant storm machine in the clouds, thunderous drums, crackling lightning synths, howling wind pads, heroic lead", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "boss_e2", "type": "loop", "bars": 32, "bpm": 136, "key": "C sharp minor", "style": "epic boss battle against a mechanical sea serpent, massive deep drums, crashing wave synths, dark choir pad, relentless", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "boss_e3", "type": "loop", "bars": 32, "bpm": 138, "key": "D minor", "style": "epic boss battle against a giant ancient sphinx robot in a golden temple, war drums, exotic brass, glittering synth lead, majestic", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"},
+    {"id": "boss_e4", "type": "loop", "bars": 32, "bpm": 146, "key": "B minor", "style": "final boss battle against a cold machine echo inside a pirate flagship, dark epic orchestra hits, aggressive synths, choir, swashbuckling and relentless", "hint": "instrumental video game background music, loopable, constant energy, no intro, no ending, no vocals"}
+  ]
 }

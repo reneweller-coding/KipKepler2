@@ -5,7 +5,7 @@
 Files (see tools/ui/README.md for the engine side):
     hud.png + hud.txt + hud_glow.png  32x32 icons, `anim <name> 1 loop <index>` per icon (sprite-sheet format)
     bar_frame.png, bar_fill*.png, bar.txt   health/ammo bar: frame, banded fills, where the fill goes
-    logo.png + logo_glow.png          "KIP KEPLER" title logo; subtitle.png a plate for a subtitle line
+    logo.png + logo_glow.png          "KIP KEPLER II" title logo; subtitle.png a plate for a subtitle line
     panel.png + panel.txt             9-slice menu panel (48x48, 16-px corners)
     cursor.png                        menu arrow (tip at the right)
     weapon_slot.png, weapon_slot_selected.png (+ _glow)   weapon wheel slots, 40x40
@@ -687,7 +687,7 @@ def make_bar():
 # Title logo
 # ---------------------------------------------------------------------------------------------------------------
 
-LOGO_W, LOGO_H = 420, 110
+LOGO_W, LOGO_H = 486, 110
 LH, LS, LB, LC = 64, 14, 11, 10          # letter height, stem, bar, chamfer
 
 
@@ -728,7 +728,7 @@ def letter(ch):
 
 def make_logo():
     W, H = LOGO_W, LOGO_H
-    text, gap, space = "KIP KEPLER", 7, 18
+    text, gap, space = "KIP KEPLER II", 7, 18
     widths = [space if c == " " else letter(c)[0] for c in text]
     total = sum(widths) + gap * (len(text) - 1 - 2)
     x = (W - total - 7) // 2

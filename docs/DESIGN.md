@@ -7,25 +7,22 @@ science fiction. Own world, own characters, own levels. PC (Windows, Linux) and 
 This file is the contract between the engine (src/, C++20 + raylib 5.5) and the asset generators (tools/, Python
 3.12 + numpy + Pillow + scipy). Generators write into assets/; the game reads only assets/.
 
-## Story (short)
+## Story (short) -- part 2
 
-The Beacon Corps keeps the great lighthouses of the Spiral lit: beacons whose prism cores guide every ship through
-the dark between the stars. Kip Kepler is its most junior cadet, a repair tech who has never been off the Academy
-ring. On the night of his graduation exam the Gloam -- a cold machine syndicate that wants the lanes dark and every
-ship lost to it -- shatters the four sector beacons and scatters their prism shards across four sectors. The
-Commodore sends the only cadet still on duty. Collect the shards (the crystals), relight the beacons, and maybe get
-promoted.
+Half a year after part 1, Lieutenant Kip Kepler is sent to the Far Lanes at the rim of the Spiral: the Lodestar,
+the first beacon the Corps ever built, has gone dark. Its light was stolen -- bottled and sold by the Hollow Crown,
+a fleet of salvage pirates under Captain Vesper Quill, who runs her ships on black chips from the Gloam's old wreck.
+The chips wake a last piece of the Gloam, the Echo, which takes the fleet over. Kip collects the Lodestar's lens
+shards (the crystals), beats the four bosses and silences the Echo; Vesper slips away with one jar "for the road".
 
-Episodes (9 levels each, the 9th a boss level):
+| Ep | Name (en / de)                                   | Themes (tile sets) | Boss |
+|----|--------------------------------------------------|--------------------|------|
+| 1  | Nimbus Skyharbor / Himmelshafen Nimbus           | sky, rig           | THE STORMCALLER (weather machine; flier) |
+| 2  | Pelagia, the Drowned Moon / Pelagia, der versunkene Mond | reef, sunken | THE LEVIATHAN (sea serpent; slow giant) |
+| 3  | The Ember Wastes of Kharra / Die Glutwüste von Kharra | dunes, vault  | THE SPHINX ENGINE (guardian; walker with missiles) |
+| 4  | The Hollow Crown / Die Hohle Krone               | wreck, crown       | THE ECHO (the Gloam's last piece; hovering final boss) |
 
-| Ep | Name (en / de)                         | Themes (tile sets)   | Boss          |
-|----|----------------------------------------|----------------------|---------------|
-| 1  | Academy Ring / Akademiering            | station, hull        | WARDEN (security mech gone rogue) |
-| 2  | Verdant Moon Thessa / Grüner Mond Thessa | jungle, hive       | BROODMOTHER (hive queen) |
-| 3  | Comet Mines of Ysk / Kometenminen von Ysk | ice, crystal      | COLOSSUS (crystal giant) |
-| 4  | The Gloam Dreadnought / Das Gloam-Schlachtschiff | foundry, citadel | THE GLOAM (the syndicate's core, in a war frame) |
-
-Humour is light and friendly (signs, the Commodore's messages between levels), never grim.
+Humour stays light (signs, the Commodore, Vesper's diary). Part 1's story is in its repository.
 
 ## Screen and pixels
 
@@ -129,7 +126,7 @@ the hero may only leave it through the bottom (that is death).
 | ` `  | empty, open sky (the parallax background shows) |
 | `.`  | empty, interior (the theme's back wall shows) |
 | `#`  | terrain A (main solid material of the theme) |
-| `%`  | terrain B (secondary solid material; in theme `ice` it is slippery ice) |
+| `%`  | terrain B (secondary solid material; slippery in theme `sunken`, algae) |
 | `-`  | one-way platform |
 | `_`  | crumbling block: solid, falls 0.5 s after the hero stands on it, back after 4 s |
 | `B`  | breakable block: solid, destroyed by 2 shots |
@@ -361,3 +358,23 @@ everywhere, keys, pages and checkpoints where explored, the exit, the hero.
 
 Colour help: closed doors and keys get a square (blue) or a triangle (gold); laser fences and crushers draw yellow
 warning stripes over what they hurt now (bright) and in the next 0.6 s (faint).
+
+## Part 2 (KIP KEPLER II)
+
+* Wind: legend `wind <drift px/s> [updraft px/s]` marks air cells. A drift adds to the hero's speed (a conveyor in
+  the air); an updraft brings him to that upward speed (`phys::LiftAcc`) instead of gravity. `Collider::wind` hands
+  it to `stepHero`, so the game, the checker and the autopilot's look-aheads all feel it. Streaks and rising motes
+  show it (sand, bubbles or haze by theme).
+* New brains: BOMBER (cruises five cells above the hero, never below its home, drops a bomb when over him) and GUSTER
+  (a fan: turns to the hero, spins up, then pushes him away for 1.5 s, weaker further off; World::m_gustX).
+* Themes: sky rig reef sunken dunes vault wreck crown (tiles: part 1's painters with other ramps, reskin.py;
+  backgrounds: scenes_k2.py; fore layers borrow part 1's silhouettes in new colours; ambience beds likewise). Hot
+  liquids (30): rig, vault, crown (`hotTheme`); slippery `%`: sunken (`slipperyTheme`).
+* Enemies: 37 kinds, each part 1's model in its world's colours (models/_derive.py, materials renamed per sheet,
+  shared materials of _e12/_e34_common copied); the box is the model's. Bosses by fighting style (kind 1-4, the
+  Bosses table): sphinx, stormcaller, leviathan, echo; they summon their EnemyDef::m_child.
+* Levels: tools/levels/gen2.py chains sections (flat, poolgap, pillars, climb, drop, updraft, mover, crumble, spring,
+  spikes, windrun, conveyor, laser) with key lofts and doors, crystal galleries, a hollow-block secret (and the warp
+  to the secret level in e1l4, e2l3, e3l5, e4l4), then enemies by placement class; every level must pass KeplerTool
+  check (no traps, no way-back gaps, no deep pools) or is built again with the next seed. The boss arenas are part
+  1's (tools/levels/bosses2.py), each given to the boss with the old one's fighting style.

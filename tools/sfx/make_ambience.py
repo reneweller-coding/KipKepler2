@@ -287,6 +287,10 @@ def citadel(rng):
 
 THEMES = {"station": station, "hull": hull, "jungle": jungle, "hive": hive, "ice": ice, "crystal": crystal,
           "foundry": foundry, "citadel": citadel}
+# Part 2's worlds: the bed of the closest part-1 world (its own seed from the name makes it a variation).
+PART2 = {"sky": ice, "rig": foundry, "reef": crystal, "sunken": hive, "dunes": ice, "vault": crystal, "wreck": hull,
+         "crown": citadel}
+THEMES.update(PART2)
 
 
 # ----------------------------------------------------------------------------------------------------- loudness

@@ -651,6 +651,47 @@ void World::stepEnemy( Enemy &e, int index, float dt )
             break;
         }
 
+        case BrainE::BOMBER:
+        {
+            // Cruises above the hero -- five cells up, never lower than where it hangs -- and drops a bomb when over him.
+            e.m_anim = "fly";
+            bool  chase = heroUp && dist < 380 && lineOfSight( e.m_x, e.cy(), hx, hy );
+            float tx = chase ? hx : e.m_homeX + std::sin( e.m_t * 0.7f ) * 64;
+            float ty = chase ? std::min( e.m_homeY, m_hero.m_y - 5 * T ) : e.m_homeY + std::sin( e.m_t * 1.3f ) * 10;
+            float vx = std::clamp( ( tx - e.m_x ) * 1.5f, -speed, speed ),
+                  vy = std::clamp( ( ty - e.m_y ) * 1.5f, -speed, speed );
+            e.m_vx += ( vx - e.m_vx ) * std::min( 1.0f, dt * 2 );
+            e.m_vy += ( vy - e.m_vy ) * std::min( 1.0f, dt * 2 );
+            bool ground = false, wall = false;
+            moveBox( *this, e.m_x, e.m_y, w, h, e.m_vx, e.m_vy, dt, false, ground, wall );
+            if ( std::fabs( e.m_vx ) > 10 ) e.m_dir = e.m_vx < 0 ? -1 : 1;
+            if ( chase && e.m_shootT <= 0 && std::fabs( dx ) < 36 && dy > 40 )
+            {
+                enemyShoot( e, d.m_shot, e.m_x, e.m_y + 2, e.m_vx * 0.3f, 60 );
+                e.m_shootT = 2.0f;
+                e.m_attackT = 0.35f;
+            }
+            break;
+        }
+
+        case BrainE::GUSTER:
+        {
+            // A fan: turns to the hero, spins up and blows for a while -- the gust pushes him away (weaker further off).
+            bool near = heroUp && std::fabs( dx ) < 300 && std::fabs( dy ) < 64 && lineOfSight( e.m_x, e.cy(), hx, hy );
+            e.m_anim = e.m_state ? "attack" : "idle";
+            if ( e.m_state == 0 )
+            {
+                if ( near ) face();
+                if ( near && e.m_shootT <= 0 ) e.m_state = 1, e.m_stateT = 0, sfx( "charge", 0.3f, 1.6f );
+            }
+            else if ( e.m_stateT > 1.8f )
+                e.m_state = 0, e.m_shootT = 1.4f;
+            else if ( e.m_stateT > 0.3f && ( dx > 0 ) == ( e.m_dir > 0 ) && std::fabs( dx ) < 300 &&
+                      std::fabs( dy ) < 64 )
+                m_gustX += e.m_dir * 170.0f * ( 1.0f - std::fabs( dx ) / 380.0f );
+            break;
+        }
+
     case BrainE::HEAVY:
         if ( heroUp && dist < 300 && e.m_shootT <= 0 && lineOfSight( e.m_x, e.cy(), hx, hy ) )
         {

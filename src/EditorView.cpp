@@ -35,12 +35,13 @@ void tileTo( const Texture2D &tex, int index, Rectangle dst, Color tint = WHITE,
 
 Color liquidLight( const std::string &theme )
 {
-    if ( theme == "foundry" ) return { 255, 120, 40, 255 };
-    if ( theme == "jungle" ) return { 120, 255, 90, 255 };
-    if ( theme == "hive" ) return { 255, 180, 60, 255 };
-    if ( theme == "ice" ) return { 120, 200, 255, 255 };
-    if ( theme == "crystal" ) return { 190, 120, 255, 255 };
-    if ( theme == "citadel" ) return { 230, 60, 255, 255 };
+    if ( theme == "sky" ) return { 190, 140, 255, 255 };
+    if ( theme == "rig" ) return { 255, 140, 40, 255 };
+    if ( theme == "reef" ) return { 90, 255, 170, 255 };
+    if ( theme == "sunken" ) return { 70, 140, 255, 255 };
+    if ( theme == "dunes" ) return { 230, 190, 110, 255 };
+    if ( theme == "vault" ) return { 255, 210, 70, 255 };
+    if ( theme == "crown" ) return { 255, 235, 150, 255 };
     return { 80, 220, 255, 255 };
 }
 

@@ -189,9 +189,15 @@ void stepHero( HeroBody &b, const HeroInput &in, const Collider &c, float dt )
         rate = phys::AccAir * dt;
     b.m_vx = approach( b.m_vx, target, rate );
 
-    b.m_vy = std::min( phys::FallMax, b.m_vy + b.m_gravity * dt );
+    // Wind: a drift adds to his speed like a conveyor in the air; an updraft carries him up instead of gravity.
+    float drift = 0, up = 0;
+    c.wind( b.m_x, b.m_y - phys::HeroH * 0.5f, drift, up );
+    if ( up > 0 )
+        b.m_vy = approach( b.m_vy, -up, phys::LiftAcc * dt );
+    else
+        b.m_vy = std::min( phys::FallMax, b.m_vy + b.m_gravity * dt );
 
-    float dx = ( b.m_vx + b.m_pushX ) * dt;
+    float dx = ( b.m_vx + b.m_pushX + drift ) * dt;
     float x0 = b.m_x;
     if ( moveX( c, b.m_x, b.m_y, phys::HeroW, phys::HeroH, dx ) )
     {

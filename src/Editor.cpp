@@ -54,7 +54,7 @@ constexpr int   PalW = 216;    ///< the palette's width
 constexpr int   UndoMax = 100; ///< undo steps kept
 constexpr int   ReportH = 112;
 
-const char *const Themes[8] = { "station", "hull", "jungle", "hive", "ice", "crystal", "foundry", "citadel" };
+const char *const Themes[8] = { "sky", "rig", "reef", "sunken", "dunes", "vault", "wreck", "crown" };
 const char *const CatKeys[5] = { "editor.cat.cells", "editor.cat.items", "editor.cat.enemies", "editor.cat.objects", "editor.cat.boss" };
 
 // The pad's button glyphs in the fonts (docs/DESIGN.md "Fonts").
@@ -371,7 +371,7 @@ std::vector<std::vector<Item>> makeItems( int episode, const std::vector<std::st
         i->m_ask = true;
     }
 
-    for ( const char *b : { "warden", "broodmother", "colossus", "gloam" } )
+    for ( const char *b : { "stormcaller", "leviathan", "sphinx", "echo" } )
     {
         Item i;
         i.m_id = b;

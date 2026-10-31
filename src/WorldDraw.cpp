@@ -39,12 +39,13 @@ Color colourOf( unsigned rgb, unsigned char a = 255 )
 /** @brief The light colour of a theme's liquid. */
 Color liquidLight( const std::string &theme )
 {
-    if ( theme == "foundry" ) return { 255, 120, 40, 255 };
-    if ( theme == "jungle" ) return { 120, 255, 90, 255 };
-    if ( theme == "hive" ) return { 255, 180, 60, 255 };
-    if ( theme == "ice" ) return { 120, 200, 255, 255 };
-    if ( theme == "crystal" ) return { 190, 120, 255, 255 };
-    if ( theme == "citadel" ) return { 230, 60, 255, 255 };
+    if ( theme == "sky" ) return { 190, 140, 255, 255 };
+    if ( theme == "rig" ) return { 255, 140, 40, 255 };
+    if ( theme == "reef" ) return { 90, 255, 170, 255 };
+    if ( theme == "sunken" ) return { 70, 140, 255, 255 };
+    if ( theme == "dunes" ) return { 230, 190, 110, 255 };
+    if ( theme == "vault" ) return { 255, 210, 70, 255 };
+    if ( theme == "crown" ) return { 255, 235, 150, 255 };
     return { 80, 220, 255, 255 };
 }
 
@@ -221,6 +222,42 @@ void World::draw( Screen &s )
             kepler::drawBackground( bg, s.m_w, s.m_h, m_camX, std::max( 0.0f, m_level.m_h * T - m_vh ) - m_camY, m_clock, true );
         }
         drawTiles( s, pass );
+        // Wind: streaks that drift with it, motes that rise in updrafts (sand, bubbles or haze by the theme).
+        if ( !glow && !m_level.m_winds.empty() )
+        {
+            Color wc = m_theme == "dunes" || m_theme == "vault"   ? Color{ 240, 210, 150, 255 }
+                       : m_theme == "reef" || m_theme == "sunken" ? Color{ 170, 230, 255, 255 }
+                       : m_theme == "wreck" || m_theme == "crown" ? Color{ 210, 190, 255, 255 }
+                                                                  : Color{ 235, 245, 255, 255 };
+            bool  bubbles = m_theme == "reef" || m_theme == "sunken";
+            int   c0 = (int)std::floor( m_camX / T ), c1 = (int)std::floor( ( m_camX + s.m_w ) / T );
+            int   r0 = (int)std::floor( m_camY / T ), r1 = (int)std::floor( ( m_camY + s.m_h ) / T );
+            for ( int cy = std::max( 0, r0 ); cy <= std::min( m_level.m_h - 1, r1 ); ++cy )
+                for ( int cx = std::max( 0, c0 ); cx <= std::min( m_level.m_w - 1, c1 ); ++cx )
+                {
+                    int k = m_level.at( cx, cy ).m_wind;
+                    if ( !k ) continue;
+                    const Wind &wd = m_level.m_winds[k - 1];
+                    uint32_t    hsh = (uint32_t)( cx * 73856093 ) ^ (uint32_t)( cy * 19349663 );
+                    float       ox = ( hsh & 31 ) + 0.0f, oy = ( ( hsh >> 5 ) & 31 ) + 0.0f;
+                    if ( wd.m_up > 0 )
+                    {
+                        float   y = T - std::fmod( m_clock * wd.m_up * 0.5f + oy, T );
+                        Vector2 p = { sx( cx * T + ox ), sy( cy * T + y ) };
+                        if ( bubbles )
+                            DrawCircleLines( (int)p.x, (int)p.y, 2, Fade( wc, 0.6f ) );
+                        else
+                            DrawRectangle( (int)p.x, (int)p.y, 1, 3, Fade( wc, 0.45f ) );
+                    }
+                    if ( wd.m_x != 0 )
+                    {
+                        float x = std::fmod( m_clock * std::fabs( wd.m_x ) * 1.2f + ox, T );
+                        if ( wd.m_x < 0 ) x = T - x;
+                        Vector2 p = { sx( cx * T + x ), sy( cy * T + oy ) };
+                        DrawRectangle( (int)p.x - 4, (int)p.y, 8, 1, Fade( wc, 0.4f ) );
+                    }
+                }
+        }
         // Movers.
         const TileSet &ts = assets().tiles( m_theme );
         for ( const Mover &m : m_movers )
@@ -318,6 +355,15 @@ void World::draw( Screen &s )
             bool         hung = e.m_upsideDown || ( e.m_ceiling && ( e.m_def->m_brain == BrainE::TURRET || e.m_def->m_brain == BrainE::BEAMER ) );
             float        y = hung ? e.top() : e.m_y, rot = hung ? 180.0f : 0.0f;
             if ( e.m_state == -1 && ( (int)( e.m_stateT * 20 ) % 2 ) ) continue;
+            // A fan's gust: streaks racing away from it.
+            if ( !glow && e.m_def->m_brain == BrainE::GUSTER && e.m_state == 1 && e.m_stateT > 0.3f )
+                for ( int k = 0; k < 8; ++k )
+                {
+                    float d = std::fmod( m_clock * 420.0f + k * 37.0f, 290.0f );
+                    float yy = e.cy() - 18 + ( k * 11 ) % 36;
+                    DrawRectangle( (int)sx( e.m_x + e.m_dir * ( 16 + d ) ) - 6, (int)sy( yy ), 12, 1,
+                                   Fade( { 235, 245, 255, 255 }, 0.55f * ( 1.0f - d / 290.0f ) ) );
+                }
             // A sniper's aim: a thin line from its muzzle, following the hero, then held (blinking) before the shot.
             if ( e.m_def->m_brain == BrainE::SNIPER && e.m_state == 1 )
             {

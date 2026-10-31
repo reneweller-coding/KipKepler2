@@ -20,6 +20,7 @@ constexpr float Jump = 640.0f;      ///< jump speed
 constexpr float BootsJump = 900.0f; ///< with the boots
 constexpr float SpringJump = 1180.0f; ///< from a spring (~7 tiles)
 constexpr float FallMax = 1000.0f;  ///< fall speed cap
+constexpr float LiftAcc = 2600.0f;   ///< how fast an updraft brings the hero to its speed (px/s^2)
 constexpr float PoolLift = 136.0f;   ///< how high a pool throws the hero out (px, ~4 tiles; hurts, does not kill)
 constexpr float Cut = 0.45f;        ///< vy *= Cut when the jump is let go while rising
 constexpr float Coyote = 0.08f;     ///< jump still allowed this long after walking off
@@ -54,6 +55,18 @@ public:
     virtual bool platformTop( float x0, float x1, float before, float after, float &top ) const
     {
         (void)x0, (void)x1, (void)before, (void)after, (void)top;
+        return false;
+    }
+    /**
+     * @brief Wind at a point: a drift (px/s, + right) and an updraft speed (px/s up, 0 none).
+     * @param[in]  x, y   the point (the hero's middle)
+     * @param[out] drift  the drift
+     * @param[out] up     the updraft
+     * @return whether there is wind
+     */
+    virtual bool wind( float x, float y, float &drift, float &up ) const
+    {
+        (void)x, (void)y, (void)drift, (void)up;
         return false;
     }
 };

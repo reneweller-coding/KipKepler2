@@ -180,6 +180,20 @@ bool Level::load( const std::string &path, std::string &error )
                     cell.m_aux = (uint8_t)( group | ( w.size() > 2 && w[2] == "empty" ? 8 : 0 ) );
                     cell.m_interior = interiorAround( x, y );
                 }
+                else if ( kind == "wind" )
+                {
+                    // `wind <drift px/s> [updraft px/s]`: air that pushes (one Wind per legend character).
+                    Wind wd;
+                    wd.m_x = w.size() > 1 ? (float)atof( w[1].c_str() ) : 0;
+                    wd.m_up = w.size() > 2 ? (float)atof( w[2].c_str() ) : 0;
+                    int index = -1;
+                    for ( size_t k = 0; k < m_winds.size(); ++k )
+                        if ( m_winds[k].m_x == wd.m_x && m_winds[k].m_up == wd.m_up ) index = (int)k;
+                    if ( index < 0 ) m_winds.push_back( wd ), index = (int)m_winds.size() - 1;
+                    cell.m_kind = interiorAround( x, y ) ? CellE::INTERIOR : CellE::SKY;
+                    cell.m_interior = interiorAround( x, y );
+                    cell.m_wind = (uint8_t)( index + 1 );
+                }
                 else if ( kind == "conveyor" )
                 {
                     cell.m_kind = CellE::CONVEYOR;
@@ -314,6 +328,14 @@ uint8_t Level::backMask( int x, int y ) const
     for ( int b = 0; b < 8; ++b )
         if ( like( x + Around[b][0], y + Around[b][1] ) ) m |= 1 << b;
     return m;
+}
+
+bool Level::windAt( float x, float y, Wind &w ) const
+{
+    int cx = (int)std::floor( x / Tile ), cy = (int)std::floor( y / Tile );
+    if ( !inside( cx, cy ) || !at( cx, cy ).m_wind ) return false;
+    w = m_winds[at( cx, cy ).m_wind - 1];
+    return true;
 }
 
 bool Level::hurts( float l, float t, float r, float b, bool &liquid ) const

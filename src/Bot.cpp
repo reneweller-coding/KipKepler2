@@ -52,6 +52,7 @@ public:
     bool solid( int cx, int cy ) const override { return m_w.solid( cx, cy ); }
     bool oneway( int cx, int cy ) const override { return m_w.oneway( cx, cy ); }
     bool icy( int cx, int cy ) const override { return m_w.icy( cx, cy ); }
+    bool wind( float x, float y, float &drift, float &up ) const override { return m_w.wind( x, y, drift, up ); }
     bool platformTop( float x0, float x1, float before, float after, float &top ) const override
     {
         bool found = false;
@@ -617,10 +618,14 @@ void Bot::steer( const World &w, Controls &c ) const
             spring = &o;
     float fromX = spring ? spring->m_x : h.m_x, fromY = spring ? spring->m_y : h.m_y, best = 1e9f, goal = h.m_x;
     int   keys = keysOf( w ), toggles = (int)( w.m_groups & 255 );
+    // Held up by an updraft: a place beside it at about his height, not the floor of the shaft under him.
+    float drift = 0, up = 0;
+    bool  lifted = w.wind( h.m_x, h.m_y - phys::HeroH * 0.5f, drift, up ) && up > 0;
     for ( const ReachNode &r : m_graph.m_nodes )
     {
         if ( r.m_keys != keys || r.m_toggles != toggles ) continue;
         if ( spring && std::fabs( r.m_x - spring->m_x ) < ( T + phys::HeroW ) * 0.5f + 2 ) continue;
+        if ( lifted && ( std::fabs( r.m_x - h.m_x ) < T || r.m_y > h.m_y + 2 * T ) ) continue;
         float d = std::hypot( r.m_x - fromX, r.m_y - fromY );
         if ( d < best ) best = d, goal = r.m_x;
     }
@@ -797,8 +802,10 @@ Controls Bot::think( const World &w )
             if ( w.m_level.inside( cx, row ) && w.m_level.at( cx, row ).m_kind == CellE::CRUMBLE ) crumble = true;
             if ( w.solid( cx, row ) || w.oneway( cx, row ) ) staticFloor = true;
         }
-        // On ice the hero slides a long way before he stops: close (and slow) is enough there too.
-        bool loose = h.m_pushX != 0 || crumble || !staticFloor || h.m_icy;
+        // On ice the hero slides a long way before he stops, and wind drifts him: close (and slow) is enough there too.
+        float drift = 0, up = 0;
+        bool  windy = w.wind( h.m_x, h.m_y - phys::HeroH * 0.5f, drift, up ) && drift != 0;
+        bool  loose = h.m_pushX != 0 || crumble || !staticFloor || h.m_icy || windy;
         bool riding = !staticFloor && h.m_pushX == 0 && !crumble;
         // On a crumbling block there is no time to walk about: the move starts where the hero is.
         float tolerance = crumble ? 40.0f : riding ? 24.0f : h.m_icy ? 16.0f : 12.0f;

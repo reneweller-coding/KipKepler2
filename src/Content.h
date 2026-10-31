@@ -71,7 +71,9 @@ enum class BrainE : int
     MIRROR,     ///< walks at the hero behind a mirror that throws plain shots back
     EEL,        ///< lurks in a pool, leaps at the hero passing above
     SNIPER,     ///< aims a while (a visible line), then fires one fast shot
-    RIDER       ///< rides a moving platform, patrols it and shoots
+    RIDER,      ///< rides a moving platform, patrols it and shoots
+    BOMBER,     ///< cruises above the hero and drops bombs on him
+    GUSTER      ///< a fan: blows gusts that push the hero away
 };
 
 /** @brief How an enemy dies (sound and debris). */
@@ -99,6 +101,11 @@ struct EnemyDef
     bool        m_armour;  ///< blocks shots from the front
     int         m_episode = 0;   ///< where it belongs (0: the table's blocks of eight tell)
 };
+
+/** @brief Whether a theme's second terrain (`%`) is slippery (algae in the drowned city). */
+bool slipperyTheme( const std::string &theme );
+/** @brief Whether a theme's liquid burns (fuel, molten gold, liquid starlight: 30 instead of 20). */
+bool hotTheme( const std::string &theme );
 
 /** @brief The episode an enemy kind belongs to (1-4). */
 int episodeOf( const EnemyDef &d );

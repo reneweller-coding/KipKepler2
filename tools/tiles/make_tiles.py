@@ -1,6 +1,6 @@
-"""Generates the tile sets of Kip Kepler into assets/tiles/<theme>/.
+"""Generates the tile sets of Kip Kepler II into assets/tiles/<theme>/.
 
-    python tools/tiles/make_tiles.py                 # all eight themes
+    python tools/tiles/make_tiles.py                 # all eight themes (part 2 reskins part 1's painters: reskin.py)
     python tools/tiles/make_tiles.py station ice     # just these
     python tools/tiles/make_tiles.py station --only terrain_a back
 
@@ -17,7 +17,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tilelib import ROOT, autotile_sheet, grid_sheet, pack_atlas, save_sheet  # noqa: E402
 
-THEMES = ["station", "hull", "jungle", "hive", "ice", "crystal", "foundry", "citadel"]
+THEMES = ["sky", "rig", "reef", "sunken", "dunes", "vault", "wreck", "crown"]
 PARTS = ["terrain_a", "terrain_b", "back", "platform", "blocks", "liquid", "deco", "tints"]
 
 

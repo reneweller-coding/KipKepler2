@@ -204,19 +204,20 @@ def enemy_orb(i):
 
 
 def acid(i):
+    """Part 2: a violet blob (the squirter's ink, the Stormcaller's storm balls)."""
     c = canvas()
     w = (0.0, 0.6, 0.0, -0.6)[i % 4]
     d = c.capsule(-5.5, 0, 2.5, 0, 1.6, 3.6 + w * 0.3)
-    c.fill(d < 0, "green:3")
-    c.fill(c.capsule(-4.5, 0.4, 2.5, 0.6, 1.0, 2.8 + w * 0.3) < 0, "lime:4")
-    c.fill(c.circle(3.0, 1.4, 1.3) < 0, "lime:6")
+    c.fill(d < 0, "purple:3")
+    c.fill(c.capsule(-4.5, 0.4, 2.5, 0.6, 1.0, 2.8 + w * 0.3) < 0, "violet:4")
+    c.fill(c.circle(3.0, 1.4, 1.3) < 0, "magenta:6")
     c.fill(c.circle(3.4, 1.8, 0.6) < 0, "white")
     for k, (x, y, r) in enumerate(((-8.5, 1.5, 0.9), (-10.5, -1.0, 0.7), (-7.5, -2.2, 0.6))):
         if (k + i) % 3 != 0:
-            c.fill(c.circle(x - (i % 2), y, r) < 0, "lime:4")
+            c.fill(c.circle(x - (i % 2), y, r) < 0, "violet:4")
     spr = done(c, outline=False, cov=6)
     from bake import outline_sprite
-    return outline_sprite(spr, "green:1")
+    return outline_sprite(spr, "purple:1")
 
 
 def shard(i):

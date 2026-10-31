@@ -31,9 +31,9 @@ uint32_t hashCell( int x, int y, uint32_t salt )
 
 int episodeOf( const std::string &theme )
 {
-    if ( theme == "jungle" || theme == "hive" ) return 2;
-    if ( theme == "ice" || theme == "crystal" ) return 3;
-    if ( theme == "foundry" || theme == "citadel" ) return 4;
+    if ( theme == "reef" || theme == "sunken" ) return 2;
+    if ( theme == "dunes" || theme == "vault" ) return 3;
+    if ( theme == "wreck" || theme == "crown" ) return 4;
     return 1;
 }
 
