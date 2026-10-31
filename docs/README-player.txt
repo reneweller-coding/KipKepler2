@@ -25,7 +25,8 @@ Ballonbomber werfen von oben. Säure, Lava und Co. kosten Gesundheit statt eines
 Ziel: Sammle alle Kristalle eines Levels, dann öffnet sich der Ausgang. Schlüsselkarten öffnen Türen derselben
 Farbe, Schalter bewegen Wände, und manche Wände sind gar keine. Schätze bringen Punkte und Credits; mit Credits
 rüstet der Quartiermeister zwischen den Levels Waffen und Panzerung auf. Wer feststeckt: Pause > Zurück zum
-Kontrollpunkt.
+Kontrollpunkt. Fehlende Kristalle in der Nähe zeigt ein Pfeil am Bildschirmrand, die letzten drei immer;
+zerschießbare Wände stürzen ganz ein, sobald ihr unterster Block fällt.
 
 Mehr: Vor jedem Level funkt die Kommodore. In jeder Episode führt ein versteckter Warp in ein Geheimlevel. Medaillen
 pro Level (Zeit, alle Schätze, ohne Treffer, alle Geheimnisse), 40 Auszeichnungen, Logbuchseiten zum Nachlesen und
@@ -75,7 +76,8 @@ rest cost health, not a life.
 
 Goal: collect every crystal of a level to open the exit. Key cards open doors of their colour, switches move walls,
 and some walls are no walls at all. Treasure brings score and credits; the Quartermaster between levels upgrades
-weapons and armour for credits. Stuck? Pause > Back to the checkpoint.
+weapons and armour for credits. Stuck? Pause > Back to the checkpoint. Missing crystals nearby show as an arrow at the screen's edge,
+the last three always; breakable walls come down whole once their lowest block falls.
 
 More: the Commodore radios in before every level. In every episode a hidden warp leads to a secret level. Medals per
 level (time, all treasure, unhurt, all secrets), 40 awards, logbook pages to read again and high scores are under
