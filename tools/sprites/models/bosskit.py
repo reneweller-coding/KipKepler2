@@ -1,4 +1,4 @@
-"""bosskit -- shared helpers for the four boss sheets (warden, broodmother, colossus, gloam). Not a model itself.
+"""bosskit -- shared helpers for the boss sheets (stormcaller, leviathan). Not a model itself.
 
 * `Stripes`, `Slab`: Paint regions (hazard stripes, bands, rings) in a part's local space
 * 2D effect layers on a `bake.Canvas` (world coordinates, y up, origin = anchor): `flash`, `puffs`, `sparks`,
@@ -193,9 +193,8 @@ def noise(c, freq, seed):
 
 # ---------------------------------------------------------------------------------------------------------- arena preview
 
-THEMES = {"warden": "station", "broodmother": "hive", "colossus": "crystal", "gloam": "citadel"}
-# Part 2's bosses on their own worlds (the sheet names of the derived models).
-THEMES.update({"sphinx": "vault", "stormcaller": "sky", "leviathan": "sunken", "echo": "crown"})
+# Part 2's bosses on their own worlds.
+THEMES = {"sphinx": "vault", "stormcaller": "sky", "leviathan": "sunken", "echo": "crown"}
 
 
 def _layers(theme, w, h, floor_y, camx=40):

@@ -263,6 +263,7 @@ void Bot::start( const World &w )
     m_impossible.clear();
     m_deaths.clear();
     m_misses.clear();
+    m_repeats = 0;
     m_possible.clear();
     m_status = "graph " + std::to_string( m_graph.m_nodes.size() ) + " places";
 }
@@ -899,12 +900,16 @@ Controls Bot::think( const World &w )
             bool done = h.m_ground && ( m_left || ( m_phase2 && std::fabs( h.m_vx ) < 1 ) || h.m_hitWall ) && m_step * dt > 0.02f;
             if ( done || jumped || m_step * dt > 4 )
             {
-                m_lastMove = m_from >= 0 ? (long)m_from * 4096 + m_edgeIndex : -1, m_lastMoveT = w.m_time;
+                long key = m_from >= 0 ? (long)m_from * 4096 + m_edgeIndex : -1;
+                // The same move again and again while nothing is gained (an updraft that hands the hero back to the
+                // ledge he stepped off): given up for good after six.
+                m_repeats = key >= 0 && key == m_lastMove && m_progressT > 10 ? m_repeats + 1 : 0;
+                if ( m_repeats >= 6 ) m_impossible[key] = 1, m_repeats = 0;
+                m_lastMove = key, m_lastMoveT = w.m_time;
                 int now = here( w );
                 if ( now != m_edge.m_to && m_from >= 0 )
                 {
                     // A move that keeps landing elsewhere is given up for good (the watchdog forgets failures).
-                    long key = (long)m_from * 4096 + m_edgeIndex;
                     ++m_failed[key];
                     if ( ++m_misses[key] >= 3 ) m_impossible[key] = 1;
                 }

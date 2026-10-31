@@ -12,8 +12,9 @@ New Game+, boss rush, time trials, challenges, the pause map, quick save, the as
 Windows, Linux and the Steam Deck.
 
 Part 2 grew out of part 1 (G:\Tools\Games\KipKepler, 1.3.0): the same engine, checker, autopilot and generators;
-part 1's sprite models and tile painters draw part 2's enemies and worlds in new colours (tools/sprites/models/
-_derive.py, tools/tiles/reskin.py), the levels are built by tools/levels/gen2.py and checked by KeplerTool.
+every enemy and boss has its own new model (tools/sprites/models/, kit _k2.py, _k2_crew.py, _k2_crown.py), part 1's
+tile painters draw the worlds in new colours (tools/tiles/reskin.py), the levels are built by tools/levels/gen2.py
+and checked by KeplerTool.
 
 ## Build
 

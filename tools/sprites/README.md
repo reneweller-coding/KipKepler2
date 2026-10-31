@@ -33,6 +33,10 @@ Look at them after every change (the scene preview first).
 | `models/objects.py` | exit gate, checkpoint, teleporter, switch, spring, sign, laser emitter (64 x 96) |
 | `models/shots.py` | projectiles (32 x 32) |
 | `models/fx.py` | effects (64 x 64) and `fx_big` (96 x 96) |
+| `models/_k2.py` | part 2's enemy kit: the sheet scaffold (previews on part 2's tiles), one material set per world, `chain` / `wing` / `fin`, `lineup` and `contact` previews (`python models/_k2.py out.png a b c [--contact]`) |
+| `models/_k2_crew.py` | two-legged crews: arms solved onto a held tool, pieces collected into Parts, muzzle flashes |
+| `models/_k2_crown.py` | the Hollow Crown's clockwork crews: the shared skeleton, the cracked porcelain mask, the wind-up key |
+| `models/<enemy>.py` | the 37 enemies and the 4 bosses (stormcaller and leviathan use `bosskit.py`) |
 
 ## Conventions
 

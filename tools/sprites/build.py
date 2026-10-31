@@ -19,8 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 MODELS = ["hero", "items", "objects", "shots", "fx"]
-# episode 1 and 2 enemies
-# Part 2: every enemy and boss is one of part 1's models in its world's colours (models/_derive.py).
+# Part 2's enemies and bosses (shared kit: models/_k2.py, _k2_crew.py, _k2_crown.py).
 MODELS += ["deckhand", "skygunner", "gullbot", "stormbuoy", "ballooner", "cargoclaw", "ropemonkey", "nestbarge"]
 MODELS += ["fanbot", "shellcrab", "squirter", "jellyfloat", "urchin", "puffer", "sharkbot", "diver"]
 MODELS += ["clamhatch", "tidebiter", "scarab", "vulturebot", "sandhopper", "sunturret", "tombguard", "sandshark"]

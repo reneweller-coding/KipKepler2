@@ -370,9 +370,15 @@ warning stripes over what they hurt now (bright) and in the next 0.6 s (faint).
 * Themes: sky rig reef sunken dunes vault wreck crown (tiles: part 1's painters with other ramps, reskin.py;
   backgrounds: scenes_k2.py; fore layers borrow part 1's silhouettes in new colours; ambience beds likewise). Hot
   liquids (30): rig, vault, crown (`hotTheme`); slippery `%`: sunken (`slipperyTheme`).
-* Enemies: 37 kinds, each part 1's model in its world's colours (models/_derive.py, materials renamed per sheet,
-  shared materials of _e12/_e34_common copied); the box is the model's. Bosses by fighting style (kind 1-4, the
-  Bosses table): sphinx, stormcaller, leviathan, echo; they summon their EnemyDef::m_child.
+* Enemies: 37 kinds, each its own model (tools/sprites/models/<id>.py), built on a shared kit: _k2.py (the sheet
+  scaffold with previews on part 2's tiles, one material set per world: Nimbus brass, red lacquer and canvas;
+  Pelagia coral, shell and bioluminescence; Kharra sandstone, gold and lapis; the Hollow Crown's timber, tarnished
+  brass and the Echo's violet), _k2_crew.py (two-legged crews holding tools) and _k2_crown.py (the Hollow Crown's
+  clockwork crews: one cracked porcelain mask with violet eyes, a wind-up key in the back). Boxes, anims and their
+  timings are the old kinds' (the brains did not change). Bosses by fighting style (kind 1-4, the Bosses table):
+  sphinx (a lion-bodied machine whose headcloth opens into missile pods), stormcaller (a brass weather machine),
+  leviathan (a sea serpent), echo (the crews' mask grown huge under the Hollow Crown); they summon their
+  EnemyDef::m_child. The bomber drops its bombs from the gondola (its `muzzle` point).
 * Levels: tools/levels/gen2.py chains sections (flat, poolgap, pillars, climb, drop, updraft, mover, crumble, spring,
   spikes, windrun, conveyor, laser) with key lofts and doors, crystal galleries, a hollow-block secret (and the warp
   to the secret level in e1l4, e2l3, e3l5, e4l4), then enemies by placement class; every level must pass KeplerTool

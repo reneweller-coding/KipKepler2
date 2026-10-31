@@ -667,7 +667,9 @@ void World::stepEnemy( Enemy &e, int index, float dt )
             if ( std::fabs( e.m_vx ) > 10 ) e.m_dir = e.m_vx < 0 ? -1 : 1;
             if ( chase && e.m_shootT <= 0 && std::fabs( dx ) < 36 && dy > 40 )
             {
-                enemyShoot( e, d.m_shot, e.m_x, e.m_y + 2, e.m_vx * 0.3f, 60 );
+                float x, y;
+                muzzle( x, y );   // the gondola's hatch below the envelope
+                enemyShoot( e, d.m_shot, x, y, e.m_vx * 0.3f, 60 );
                 e.m_shootT = 2.0f;
                 e.m_attackT = 0.35f;
             }

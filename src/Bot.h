@@ -86,6 +86,7 @@ private:
     std::map<long, int>  m_misses;       ///< (node, edge) -> times it landed elsewhere
     long                 m_lastMove = -1;   ///< (node, edge) of the move that ended last
     float                m_lastMoveT = 0;   ///< and when
+    int                  m_repeats = 0;     ///< the same move ended where it began, over and over
     float              m_noPlanT = 0;
     float              m_fireT = 0;
     int                m_wanderDir = 1;

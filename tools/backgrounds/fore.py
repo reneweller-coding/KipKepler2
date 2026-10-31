@@ -1437,7 +1437,7 @@ def _mock_world(theme, camx, vw, vh, dy=0):
     sprite("hero", 0, 64, 64, 32, 60, 620, 256)
     sprite("items", 0, 32, 32, 16, 16, 760, 196)
     sprite("items", 0, 32, 32, 16, 16, 520, 140)
-    sprite("sweeper", 0, 64, 64, 32, 60, 900, 256)
+    sprite("deckhand", 0, 64, 64, 32, 60, 900, 256)
     out = np.zeros((vh, vw, 4), np.uint8)
     xs = (np.arange(vw) + camx) % world.shape[1]
     ys = np.arange(vh) + dy
