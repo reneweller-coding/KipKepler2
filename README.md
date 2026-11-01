@@ -1,4 +1,10 @@
-# KIP KEPLER II: THE FAR LANES
+<h1 align="center"><img src="docs/logo.png" width="620" alt="KIP KEPLER II: THE FAR LANES" /></h1>
+
+<p align="center">
+<a href="https://reneweller-coding.itch.io/kip-kepler-2"><b>itch.io</b></a> ·
+<a href="https://github.com/reneweller-coding/KipKepler2/releases/latest"><b>Download</b></a> ·
+<a href="LICENSE">AGPL-3.0</a>
+</p>
 
 The second 2D action platformer of Kip Kepler in HD pixel art. Half a year after the Gloam fell, Lieutenant Kepler
 flies to the rim of the Spiral: the Lodestar, the first beacon of the Corps, has gone dark -- its light stolen,
@@ -9,12 +15,39 @@ Stormcaller, the Leviathan, the Sphinx Engine and the Echo), wind and updrafts t
 cost health instead of a life, new music, story pictures and the Commodore's radio messages (German and English).
 Everything part 1 has stays: weapons and the Quartermaster, medals, awards, the logbook and bestiary, high scores,
 New Game+, boss rush, time trials, challenges, the pause map, quick save, the assist mode and the level editor.
-Windows, Linux and the Steam Deck.
 
-Part 2 grew out of part 1 (G:\Tools\Games\KipKepler, 1.3.0): the same engine, checker, autopilot and generators;
+Part 2 grew out of [part 1](https://github.com/reneweller-coding/KipKepler) (1.3.0): the same engine, checker, autopilot and generators;
 every enemy and boss has its own new model (tools/sprites/models/, kit _k2.py, _k2_crew.py, _k2_crown.py), part 1's
 tile painters draw the worlds in new colours (tools/tiles/reskin.py), the levels are built by tools/levels/gen2.py
 and checked by KeplerTool.
+
+**Windows, Linux and the Steam Deck**, free and open source under the AGPL-3.0. Sprites, tiles, backgrounds, fonts
+and sounds come from the game's own generators in `tools/`.
+
+![Kip in the cloud harbour of Nimbus Skyharbor](docs/shots/surface.png)
+
+## Download
+
+**[KipKepler2-1.1.0-windows-x64.zip](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.1.0/KipKepler2-1.1.0-windows-x64.zip)**
+for Windows 10 and 11: unpack it anywhere and start `KipKepler2.exe`, nothing to install. The
+**[Linux archive](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.1.0/KipKepler2-1.1.0-linux-x86_64.tar.gz)**
+runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `KipKepler2` to Steam as a non-Steam
+game). Both carry the player's readme (`README.txt`), the credits and the licence. The same packages are on
+**[itch.io](https://reneweller-coding.itch.io/kip-kepler-2)**.
+
+Requirements: a graphics card with OpenGL 3.3; a gamepad or the keyboard. The program is not code-signed: Windows'
+SmartScreen may warn once ("More info", "Run anyway").
+
+## Pictures
+
+| | |
+|:---:|:---:|
+| ![Nimbus Skyharbor in the clouds of a gas giant](docs/shots/e1.png) | ![Pelagia, the drowned moon](docs/shots/e2.png) |
+| Nimbus Skyharbor in the clouds of a gas giant | Pelagia, the drowned moon |
+| ![The ember wastes of Kharra](docs/shots/e3.png) | ![The Hollow Crown's fleet](docs/shots/e4.png) |
+| The ember wastes of Kharra | The Hollow Crown's fleet |
+| ![The Quartermaster between levels](docs/shots/quartermaster.png) | ![The pause map](docs/shots/map.png) |
+| The Quartermaster between levels | The pause map |
 
 ## Build
 
@@ -60,3 +93,12 @@ The saves and settings live in %APPDATA%\KipKepler2 (Linux: ~/.local/share/KipKe
     KipKepler2 --mute --windowed --w W --h H --lang de|en --difficulty 0-2
     KeplerTool check LEVEL [overview.png] | checkall DIR | render LEVEL OUT.png [scale | x y w h]
     KeplerTool deaths LEVEL deaths.txt OUT.png [scale]                    a level with its knockouts (the death map)
+
+## Credits and licence
+
+[docs/CREDITS.txt](docs/CREDITS.txt) lists what KIP KEPLER II: THE FAR LANES is made from: raylib (zlib/libpng licence) and the tools
+the music, the radio voice and the story stills were made with (ACE-Step 1.5, Qwen3-TTS, FLUX.2 [dev]); everything else
+comes from the game's own generators.
+
+KIP KEPLER II: THE FAR LANES is free software under the GNU Affero General Public License 3.0 ([LICENSE](LICENSE)): use it, change it,
+pass it on, with the source of what you change.
