@@ -22,6 +22,7 @@ cp "$build/KipKepler2" "$stage/KipKepler2"
 (cd "$root/assets" && tar -cf - .) | (cd "$stage/assets" && tar -xf -)
 [ -f "$root/docs/README-player.txt" ] && cp "$root/docs/README-player.txt" "$stage/README.txt"
 [ -f "$root/LICENSE" ] && cp "$root/LICENSE" "$stage/"
+[ -f "$root/docs/CREDITS.txt" ] && cp "$root/docs/CREDITS.txt" "$stage/"
 mkdir -p "$root/dist"
 tar -C "$build/release" -czf "$root/dist/$name.tar.gz" "$name"
 echo "$root/dist/$name.tar.gz"
