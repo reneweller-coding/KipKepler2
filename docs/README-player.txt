@@ -74,6 +74,11 @@ the ember wastes of Kharra and on the pirate fleet itself. New: wind and updraft
 updraft, drift out sideways at the top), fan bots blow him away, balloon bombers drop bombs. Acid, lava and the
 rest cost health, not a life.
 
+Four new weapons: the storm cannon (gusts throw enemies back and blow shots away; its alt fire is a gust jump, even
+in mid-air), the harpoon (spear one and reel it in), the sandblaster (sand in their gears slows them down; alt: a
+wall of sand) and the parrot drone (it flies with you and shoots on its own; alt: it dives). And more to find:
+vaults behind teleporter pads, lever puzzles, crusher halls and about three secrets in every level.
+
 Goal: collect every crystal of a level to open the exit. Key cards open doors of their colour, switches move walls,
 and some walls are no walls at all. Treasure brings score and credits; the Quartermaster between levels upgrades
 weapons and armour for credits. Stuck? Pause > Back to the checkpoint. Missing crystals nearby show as an arrow at the screen's edge,

@@ -11,3 +11,12 @@ level.e2l9 = The Leviathan
 level.e2s = Pearl Grotto
 
 sign.e2l9.boss = NO SWIMMING.|Something big lives here.
+sign.e2.f1 = Swimming lessons:|cancelled due to acid.
+sign.e2.f2 = Please return the treasure|you found here. (Kidding.)
+sign.e2.f3 = Crabs have right of way.
+sign.e2.f4 = Low tide: 1902.|High tide: ever since.
+sign.e2.f5 = The Leviathan is not hungry.|The Leviathan is ALWAYS hungry.
+sign.e2.f6 = Bubbles go up.|So should you.
+sign.e2.f7 = Drowned library:|all books are soggy.
+sign.e2.f8 = X marks the spot.|There are a lot of X's.
+sign.e2l3.weapon = HARPOON: spear one and reel it in.|{alt}: three at once.

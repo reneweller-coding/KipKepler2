@@ -11,3 +11,12 @@ level.e4l9 = Das Echo
 level.e4s = Vespers Hort
 
 sign.e4l9.boss = DER KERN DES ECHOS.|Licht aus, für immer, Kepler.
+sign.e4.f1 = KAPITÄNIN QUILLS FLOTTE.|Vor dem Entern bitte anklopfen.
+sign.e4.f2 = Die Kanonen sind geladen.|Die Mannschaft auch.
+sign.e4.f3 = Über die Planke:|heute zwei zum Preis von einer.
+sign.e4.f4 = Das Echo sieht dich.|Das Echo sieht dich.
+sign.e4.f5 = Meutereitreffen: Deck 3,|wenn das Echo weg ist.
+sign.e4.f6 = Samthallen:|keine schmutzigen Stiefel.
+sign.e4.f7 = Gold kommt in den Laderaum.|Kepler geht über Bord.
+sign.e4.f8 = Papageien bitte|an kurzem Draht halten.
+sign.e4l3.weapon = PAPAGEIDROHNE: Sie fliegt mit dir|und schießt von selbst. {alt}: Sturzflug!

@@ -11,3 +11,12 @@ level.e4l9 = The Echo
 level.e4s = Vesper's Hoard
 
 sign.e4l9.boss = THE ECHO'S CORE.|Lights out for good, Kepler.
+sign.e4.f1 = CAPTAIN QUILL'S FLEET.|Please knock before boarding.
+sign.e4.f2 = The cannons are loaded.|So is the crew.
+sign.e4.f3 = Walk the plank:|two for one today.
+sign.e4.f4 = The Echo sees you.|The Echo sees you.
+sign.e4.f5 = Mutiny meeting: deck 3,|after the Echo leaves.
+sign.e4.f6 = Velvet halls:|no muddy boots.
+sign.e4.f7 = Gold goes in the hold.|Kepler goes overboard.
+sign.e4.f8 = Parrots must be kept|on a short wire.
+sign.e4l3.weapon = PARROT DRONE: it flies with you|and shoots on its own. {alt}: it dives!

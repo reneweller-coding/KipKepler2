@@ -11,8 +11,11 @@ flies to the rim of the Spiral: the Lodestar, the first beacon of the Corps, has
 bottled and sold by the Hollow Crown, a fleet of salvage pirates under Captain Vesper Quill. Four new worlds of nine
 levels each (Nimbus Skyharbor in the clouds of a gas giant, Pelagia the drowned moon, the ember wastes of Kharra and
 the Hollow Crown's fleet itself), a secret level per episode, 37 new enemy kinds and four new bosses (the
-Stormcaller, the Leviathan, the Sphinx Engine and the Echo), wind and updrafts that push and carry Kip, pools that
-cost health instead of a life, new music, story pictures and the Commodore's radio messages (German and English).
+Stormcaller, the Leviathan, the Sphinx Engine and the Echo), four new weapons (a storm cannon whose gusts throw
+enemies back and lift Kip in mid-air, a harpoon that reels enemies in, a sandblaster that slows them down, a parrot
+drone that flies along and shoots on its own), wind and updrafts that push and carry Kip, pools that cost health
+instead of a life, teleporter vaults full of treasure, lever puzzles, crusher halls and about three secrets in every
+level, new music, story pictures and the Commodore's radio messages (German and English).
 Everything part 1 has stays: weapons and the Quartermaster, medals, awards, the logbook and bestiary, high scores,
 New Game+, boss rush, time trials, challenges, the pause map, quick save, the assist mode and the level editor.
 

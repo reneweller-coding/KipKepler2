@@ -32,6 +32,21 @@ bool inBox( float x, float y, float r, const Enemy &e, float low = 0 )
     return x + r > e.left() && x - r < e.right() && y + r + low > e.top() && y - r < e.m_y;
 }
 
+/** Whether a gust or a harpoon may move this one about: not the fixed ones, not bosses. */
+bool pullable( const Enemy &e )
+{
+    if ( e.m_boss ) return false;
+    switch ( e.m_def->m_brain )
+    {
+    case BrainE::TURRET:
+    case BrainE::BEAMER:
+    case BrainE::SPAWNER:
+    case BrainE::EEL:
+    case BrainE::BURROWER: return false;
+    default: return true;
+    }
+}
+
 }   // namespace
 
 void World::fire()
@@ -127,10 +142,13 @@ void World::fire()
         break;
     case WeaponE::LANCER:
     {
-        // An instant beam through every enemy up to the next wall.
+        // An instant beam through every enemy up to the next wall (or the first lever, which it flips).
         float x = mx, y = my, len = 0;
         while ( len < d.m_range && !solid( (int)std::floor( ( x + dx * 4 ) / T ), (int)std::floor( ( y + dy * 4 ) / T ) ) )
+        {
             x += dx * 4, y += dy * 4, len += 4;
+            if ( hitSwitch( (int)std::floor( x / T ), (int)std::floor( y / T ) ) ) break;
+        }
         float half = up >= 3 ? 9.0f : 5.0f;
         float l = std::min( mx, x ), r = std::max( mx, x ), t = std::min( my, y ), b = std::max( my, y );
         if ( dx != 0 ) t -= half, b += half + LowReach;
@@ -214,6 +232,58 @@ void World::fire()
         sfx( "shoot_seeker", 0.7f );
         break;
     }
+    case WeaponE::GALE:
+    {
+        // A gust: it throws back what it meets and blows shots out of the air.
+        Shot *s = shot( "gust", d.m_speed, 0, dmg );
+        s->m_mode = 1;
+        s->m_range = 0;
+        s->m_life = ( up >= 3 ? 270.0f : d.m_range ) / d.m_speed;
+        s->m_hold = up >= 3 ? 18.0f : 12.0f;
+        sfx( "shoot_gale", 0.6f );
+        break;
+    }
+    case WeaponE::HARPOON:
+    {
+        // A harpoon on a line: it spears the first enemy and reels it in.
+        Shot *s = shot( "harpoon", d.m_speed, 0, dmg );
+        s->m_mode = 1;
+        s->m_range = 0;
+        s->m_life = 3;
+        sfx( "shoot_harpoon", 0.7f );
+        break;
+    }
+    case WeaponE::SANDBLASTER:
+    {
+        // A spray of sand: a short reach, and whatever it hits slows down.
+        int n = up >= 3 ? 4 : 3;
+        for ( int i = 0; i < n; ++i )
+        {
+            Shot *s = shot( "sand", d.m_speed * ( 0.8f + GetRandomValue( 0, 30 ) * 0.01f ), (float)GetRandomValue( -100, 100 ) * 0.1f, dmg );
+            s->m_range = d.m_range * ( 0.85f + GetRandomValue( 0, 30 ) * 0.01f );
+        }
+        if ( m_clock - m_sandSfx > 0.14f ) sfx( "shoot_sandblaster", 0.5f, 1.0f + GetRandomValue( -5, 5 ) * 0.01f ), m_sandSfx = m_clock;
+        break;
+    }
+    case WeaponE::PARROT:
+    {
+        // The parrot drone flies with Kip a while and shoots on its own; with one flying, firing has it shoot now
+        // (and costs a cell, not four).
+        for ( Shot &o : m_shots )
+            if ( !o.m_enemy && !o.m_dead && o.m_weapon == WeaponE::PARROT && o.m_mode == 1 && o.m_anim == "parrot" )
+            {
+                o.m_aux = 99;
+                m_progress->m_ammo[(int)w] += d.m_ammoUse - 1;
+                return;
+            }
+        Shot *s = shot( "parrot", 0, 0, dmg );
+        s->m_mode = 1;
+        s->m_range = 0;
+        s->m_life = up >= 3 ? 16.0f : 12.0f;
+        s->m_x = m_hero.m_x - m_face * 20, s->m_y = m_hero.m_y - 50;
+        sfx( "shoot_parrot", 0.7f );
+        break;
+    }
     default: break;
     }
     effect( "muzzle", mx, my, m_face < 0, m_aimUp ? -90.0f * m_face : 0 );
@@ -224,7 +294,7 @@ void World::fireAlt()
     // Each weapon's second function: stronger, costlier, slower to come again.
     WeaponE          w = m_weapon;
     const WeaponDef &d = weapon( w );
-    static const int cost[WeaponCount] = { 0, 8, 3, 3, 8, 3, 3, 10, 4 };
+    static const int cost[WeaponCount] = { 0, 8, 3, 3, 8, 3, 3, 10, 4, 5, 3, 10, 6 };
     if ( d.m_ammoMax > 0 && m_progress->m_ammo[(int)w] < cost[(int)w] )
     {
         sfx( "no_ammo", 0.6f );
@@ -375,6 +445,69 @@ void World::fireAlt()
         sfx( "shoot_seeker", 0.9f, 0.9f );
         m_cool = 1.0f;
         break;
+    case WeaponE::GALE:
+    {
+        // A gust jump: the cannon blows downwards and lifts Kip, on the ground or in mid-air.
+        m_hero.m_vy = -( up >= 3 ? 760.0f : 680.0f );
+        m_hero.m_ground = false;
+        m_hero.m_noCut = true;
+        Shot *s = shot( "gust", d.m_speed, 0, dmg );
+        s->m_vx = 0, s->m_vy = d.m_speed;
+        s->m_x = m_hero.m_x, s->m_y = m_hero.m_y - 6;
+        s->m_mode = 1;
+        s->m_range = 0;
+        s->m_life = 0.3f;
+        s->m_hold = 16;
+        burst( m_hero.m_x, m_hero.m_y, 16, { 200, 240, 255, 255 }, 200, true, 0 );
+        sfx( "shoot_gale", 0.9f, 0.75f );
+        m_cool = 0.7f;
+        break;
+    }
+    case WeaponE::HARPOON:
+        for ( int k = -1; k <= 1; ++k )
+        {
+            Shot *s = shot( "harpoon", d.m_speed, k * 12.0f, dmg );
+            s->m_mode = 1;
+            s->m_range = 0;
+            s->m_life = 3;
+        }
+        sfx( "shoot_harpoon", 0.9f, 0.85f );
+        m_cool = 0.9f;
+        break;
+    case WeaponE::SANDBLASTER:
+    {
+        // A wall of sand in front: it swallows enemy shots a while, and what walks through it slows down.
+        Shot *s = shot( "sand", 0, 0, dmg );
+        s->m_vx = s->m_vy = 0;
+        s->m_x = m_hero.m_x + m_face * 44, s->m_y = m_hero.m_y - 40;
+        s->m_mode = 3;
+        s->m_range = 0;
+        s->m_life = up >= 3 ? 6.0f : 4.0f;
+        sfx( "shoot_sandblaster", 1.0f, 0.7f );
+        m_cool = 1.0f;
+        break;
+    }
+    case WeaponE::PARROT:
+    {
+        // The parrot dives at the nearest enemy and bursts (a fresh one dives if none is flying).
+        Shot *p = nullptr;
+        for ( Shot &o : m_shots )
+            if ( !o.m_enemy && !o.m_dead && o.m_weapon == WeaponE::PARROT && o.m_mode == 1 && o.m_anim == "parrot" ) p = &o;
+        if ( !p )
+        {
+            p = shot( "parrot", 0, 0, dmg );
+            p->m_x = m_hero.m_x - m_face * 20, p->m_y = m_hero.m_y - 50;
+            p->m_range = 0;
+        }
+        p->m_mode = 2;
+        p->m_life = 3;
+        p->m_target = -1;
+        p->m_splash = up >= 3 ? 64.0f : 52.0f;
+        p->m_damage = dmg * 4;
+        sfx( "shoot_parrot", 0.9f, 1.3f );
+        m_cool = 0.8f;
+        break;
+    }
     default: break;
     }
     effect( "muzzle", mx, my, m_face < 0, m_aimUp ? -90.0f * m_face : 0 );
@@ -403,12 +536,14 @@ void World::enemyShoot( Enemy &e, const std::string &kind, float x, float y, flo
 
 void World::stepShots( float dt )
 {
+    std::vector<Shot> born;   // (the parrot's shots)
     for ( size_t si = 0; si < m_shots.size(); ++si )
     {
         Shot &s = m_shots[si];
         if ( s.m_dead ) continue;
         s.m_t += dt;
         s.m_life -= dt;
+        if ( !s.m_enemy && s.m_mode > 0 && stepSpecial( s, dt, born ) ) continue;
         if ( s.m_life <= 0 )
         {
             if ( s.m_splash > 0 ) explode( s.m_x, s.m_y, s.m_splash, s.m_damage, !s.m_enemy );
@@ -512,15 +647,12 @@ void World::stepShots( float dt )
             continue;
         }
         // Switches can be shot.
-        for ( Object &o : m_objects )
-            if ( o.m_kind == "switch" && o.m_cx == cx && o.m_cy == cy && m_switchCool <= 0 && !o.m_args.empty() && !o.m_args[0].empty() )
-            {
-                flipGroup( ( o.m_args[0][0] - 'A' ) & 7 );
-                m_switchCool = 0.6f;
-                s.m_dead = true;
-                effect( "spark", s.m_x, s.m_y );
-            }
-        if ( s.m_dead ) continue;
+        if ( hitSwitch( cx, cy ) )
+        {
+            s.m_dead = true;
+            effect( "spark", s.m_x, s.m_y );
+            continue;
+        }
         float r = s.m_charged ? 9.0f : s.m_weapon == WeaponE::MORTAR ? 7.0f : 4.0f;
         // A shot flying level reaches down to the small ones on the ground (the cannon sits higher than a crab's back).
         float low = s.m_weapon != WeaponE::MORTAR && std::fabs( s.m_vy ) < std::fabs( s.m_vx ) ? LowReach : 0.0f;
@@ -536,6 +668,8 @@ void World::stepShots( float dt )
                 break;
             }
             bool through = hurtEnemy( (int)i, s.m_damage, s.m_x - s.m_vx * 0.05f, s.m_weapon, s.m_charged );
+            if ( s.m_weapon == WeaponE::SANDBLASTER && e.m_alive && !e.m_boss )
+                e.m_slowT = m_progress->m_upgrade[(int)WeaponE::SANDBLASTER] >= 3 ? 4.0f : 3.0f;
             if ( s.m_weapon == WeaponE::CRYO && e.m_alive && !e.m_boss )
             {
                 if ( e.m_frozen <= 0 ) effect( "freeze", e.m_x, e.cy() ), sfx( "freeze", 0.6f );
@@ -548,6 +682,249 @@ void World::stepShots( float dt )
         }
     }
     m_shots.erase( std::remove_if( m_shots.begin(), m_shots.end(), []( const Shot &s ) { return s.m_dead; } ), m_shots.end() );
+    m_shots.insert( m_shots.end(), born.begin(), born.end() );
+}
+
+bool World::stepSpecial( Shot &s, float dt, std::vector<Shot> &born )
+{
+    // Part 2's weapons move and hit here; true when the shot is done for this step.
+    auto hits = [&]( float r, float low, auto &&f )
+    {
+        for ( size_t i = 0; i < m_enemies.size(); ++i )
+        {
+            const Enemy &e = m_enemies[i];
+            if ( e.m_alive && !e.m_hidden && inBox( s.m_x, s.m_y, r, e, low ) ) f( (int)i );
+        }
+    };
+    auto into = [&]( float x, float y ) { return solid( (int)std::floor( x / T ), (int)std::floor( y / T ) ); };
+    auto lever = [&]()
+    {
+        bool hit = hitSwitch( (int)std::floor( s.m_x / T ), (int)std::floor( s.m_y / T ) );
+        if ( hit ) effect( "spark", s.m_x, s.m_y );
+        return hit;
+    };
+    auto nearest = [&]( float x, float y, float range )
+    {
+        int best = -1;
+        for ( size_t i = 0; i < m_enemies.size(); ++i )
+        {
+            const Enemy &e = m_enemies[i];
+            if ( !e.m_alive || e.m_hidden ) continue;
+            float d = std::hypot( e.m_x - x, e.cy() - y );
+            if ( d < range && lineOfSight( x, y, e.m_x, e.cy() ) ) best = (int)i, range = d;
+        }
+        return best;
+    };
+    switch ( s.m_weapon )
+    {
+    case WeaponE::GALE:
+    {
+        // A gust: it throws back what it meets (each once), sweeps shots from the air, ends at a wall or its reach.
+        if ( s.m_life <= 0 )
+        {
+            s.m_dead = true;
+            return true;
+        }
+        float ox = s.m_x, oy = s.m_y;
+        s.m_x += s.m_vx * dt, s.m_y += s.m_vy * dt;
+        if ( into( s.m_x, s.m_y ) || lever() )
+        {
+            burst( ox, oy, 6, { 220, 245, 255, 255 }, 120, true, 0 );
+            s.m_dead = true;
+            return true;
+        }
+        float sp = std::max( 1.0f, std::hypot( s.m_vx, s.m_vy ) ), ux = s.m_vx / sp, uy = s.m_vy / sp;
+        hits( s.m_hold, LowReach, [&]( int i ) {
+            if ( std::find( s.m_hit.begin(), s.m_hit.end(), i ) != s.m_hit.end() ) return;
+            s.m_hit.push_back( i );
+            Enemy &e = m_enemies[i];
+            if ( pullable( e ) )
+            {
+                float vx = ux * 900, vy = uy * 900 - ( std::fabs( uy ) < 0.5f ? 260.0f : 0.0f );
+                bool  g = false, wl = false;
+                moveBox( *this, e.m_x, e.m_y, (float)e.m_def->m_w, (float)e.m_def->m_h, vx, vy, 0.09f, true, g, wl );
+                e.m_vx = ux * 240;
+            }
+            hurtEnemy( i, s.m_damage, s.m_x - s.m_vx * 0.05f, WeaponE::GALE, false );
+        } );
+        for ( Shot &o : m_shots )
+            if ( o.m_enemy && !o.m_dead && std::hypot( o.m_x - s.m_x, o.m_y - s.m_y ) < s.m_hold + 8 )
+            {
+                o.m_dead = true;
+                effect( "spark", o.m_x, o.m_y );
+            }
+        if ( GetRandomValue( 0, 1 ) == 0 ) burst( s.m_x, s.m_y, 1, { 220, 245, 255, 255 }, 40, true, 0 );
+        return true;
+    }
+    case WeaponE::HARPOON:
+    {
+        if ( s.m_mode == 1 )
+        {
+            // Flying: it spears the first enemy it meets, or sticks in a wall.
+            if ( s.m_life <= 0 || s.m_dist > weapon( WeaponE::HARPOON ).m_range )
+            {
+                s.m_dead = true;
+                return true;
+            }
+            float ox = s.m_x, oy = s.m_y;
+            s.m_x += s.m_vx * dt, s.m_y += s.m_vy * dt;
+            s.m_dist += std::hypot( s.m_vx, s.m_vy ) * dt;
+            if ( into( s.m_x, s.m_y ) )
+            {
+                hitCell( (int)std::floor( s.m_x / T ), (int)std::floor( s.m_y / T ), s.m_damage );
+                s.m_x = ox, s.m_y = oy;
+                s.m_mode = 3;
+                s.m_life = 0.6f;
+                sfx( "hit_wall", 0.4f, 0.8f );
+                return true;
+            }
+            if ( lever() )
+            {
+                s.m_mode = 3;
+                s.m_life = 0.6f;
+                return true;
+            }
+            int hit = -1;
+            hits( 5, LowReach, [&]( int i ) {
+                if ( hit < 0 ) hit = i;
+            } );
+            if ( hit >= 0 )
+            {
+                bool through = hurtEnemy( hit, s.m_damage, s.m_x - s.m_vx * 0.05f, WeaponE::HARPOON, false );
+                if ( through && m_enemies[hit].m_alive && pullable( m_enemies[hit] ) )
+                    s.m_mode = 2, s.m_target = hit, s.m_life = 0.9f;
+                else
+                    s.m_dead = true;   // (the line snaps on what cannot be dragged)
+            }
+            return true;
+        }
+        if ( s.m_mode == 2 )
+        {
+            // Reeling in: the speared enemy is dragged towards Kip.
+            if ( s.m_target < 0 || s.m_target >= (int)m_enemies.size() || !m_enemies[s.m_target].m_alive || s.m_life <= 0 )
+            {
+                s.m_dead = true;
+                return true;
+            }
+            Enemy &e = m_enemies[s.m_target];
+            float  dx = m_hero.m_x - e.m_x, dy = m_hero.m_y - 26 - e.cy(), d = std::hypot( dx, dy );
+            if ( d < 44 )
+            {
+                if ( m_progress->m_upgrade[(int)WeaponE::HARPOON] >= 3 ) hurtEnemy( s.m_target, s.m_damage, m_hero.m_x, WeaponE::HARPOON, true );
+                s.m_dead = true;
+                return true;
+            }
+            float vx = dx / d * 420, vy = dy / d * 420;
+            bool  g = false, wl = false;
+            moveBox( *this, e.m_x, e.m_y, (float)e.m_def->m_w, (float)e.m_def->m_h, vx, vy, dt, true, g, wl );
+            if ( wl ) s.m_life -= dt * 2;   // (caught on a wall, the line gives soon)
+            e.m_vx = 0;
+            s.m_x = e.m_x, s.m_y = e.cy();
+            return true;
+        }
+        if ( s.m_life <= 0 ) s.m_dead = true;   // stuck in a wall a moment
+        return true;
+    }
+    case WeaponE::SANDBLASTER:
+    {
+        // The wall of sand: it stands, eats the enemy shots that fly into it and slows what walks through it.
+        if ( s.m_life <= 0 )
+        {
+            s.m_dead = true;
+            return true;
+        }
+        float l = s.m_x - 16, r = s.m_x + 16, t = s.m_y - 46, b = s.m_y + 40;
+        for ( Shot &o : m_shots )
+            if ( o.m_enemy && !o.m_dead && o.m_x > l && o.m_x < r && o.m_y > t && o.m_y < b )
+            {
+                o.m_dead = true;
+                burst( o.m_x, o.m_y, 4, { 220, 190, 120, 255 }, 80, false, 200 );
+            }
+        for ( Enemy &e : m_enemies )
+            if ( e.m_alive && !e.m_hidden && !e.m_boss && e.right() > l && e.left() < r && e.m_y > t && e.top() < b )
+                e.m_slowT = std::max( e.m_slowT, 1.5f );
+        for ( s.m_aux += dt; s.m_aux > 0.02f; s.m_aux -= 0.02f )
+        {
+            static const Color sand[] = { { 220, 190, 120, 255 }, { 200, 160, 90, 255 }, { 240, 215, 150, 255 } };
+            Particle p;
+            p.m_x = l + GetRandomValue( 0, 32 ), p.m_y = b - GetRandomValue( 0, 86 );
+            p.m_vx = (float)GetRandomValue( -30, 30 ), p.m_vy = -(float)GetRandomValue( 20, 90 );
+            p.m_max = p.m_life = 0.5f;
+            p.m_c = sand[GetRandomValue( 0, 2 )];
+            p.m_size = GetRandomValue( 1, 2 );
+            m_particles.push_back( p );
+        }
+        return true;
+    }
+    case WeaponE::PARROT:
+    {
+        if ( s.m_life <= 0 )
+        {
+            if ( s.m_mode == 2 ) explode( s.m_x, s.m_y, s.m_splash, s.m_damage, true );
+            else
+                burst( s.m_x, s.m_y, 10, { 255, 120, 80, 255 }, 120, true, 300 );
+            s.m_dead = true;
+            return true;
+        }
+        if ( s.m_mode == 1 )
+        {
+            // Flying with Kip, a little behind and above him; it shoots at the nearest enemy in sight.
+            float tx = m_hero.m_x - m_face * 26, ty = m_hero.m_y - 58 + std::sin( s.m_t * 5 ) * 4, k = std::min( 1.0f, dt * 6 );
+            s.m_vx = tx - s.m_x;
+            s.m_x += ( tx - s.m_x ) * k, s.m_y += ( ty - s.m_y ) * k;
+            float every = m_progress->m_upgrade[(int)WeaponE::PARROT] >= 3 ? 0.35f : 0.5f;
+            s.m_aux += dt;
+            if ( s.m_aux >= every )
+            {
+                int best = nearest( s.m_x, s.m_y, weapon( WeaponE::PARROT ).m_range );
+                s.m_aux = best >= 0 ? 0.0f : every;
+                if ( best >= 0 )
+                {
+                    const Enemy &e = m_enemies[best];
+                    float        dx = e.m_x - s.m_x, dy = e.cy() - s.m_y, d = std::max( 1.0f, std::hypot( dx, dy ) );
+                    Shot         b;
+                    b.m_weapon = WeaponE::PARROT;
+                    b.m_anim = "bolt_rapid";
+                    b.m_x = s.m_x, b.m_y = s.m_y;
+                    b.m_vx = dx / d * 620, b.m_vy = dy / d * 620;
+                    b.m_damage = s.m_damage;
+                    b.m_range = 360;
+                    b.m_life = 2;
+                    born.push_back( b );
+                    sfx( "shoot_repeater", 0.25f, 1.4f );
+                }
+            }
+            return true;
+        }
+        // Diving: straight at the nearest enemy; it bursts on it, on a wall, or when its time is up.
+        if ( s.m_target < 0 || s.m_target >= (int)m_enemies.size() || !m_enemies[s.m_target].m_alive )
+            s.m_target = nearest( s.m_x, s.m_y, 520 );
+        float tx = s.m_x + m_face * 100, ty = s.m_y + 40;
+        if ( s.m_target >= 0 ) tx = m_enemies[s.m_target].m_x, ty = m_enemies[s.m_target].cy();
+        float dx = tx - s.m_x, dy = ty - s.m_y, d = std::max( 1.0f, std::hypot( dx, dy ) );
+        s.m_vx = dx / d * 600, s.m_vy = dy / d * 600;
+        s.m_x += s.m_vx * dt, s.m_y += s.m_vy * dt;
+        bool boom = into( s.m_x, s.m_y );
+        hits( 6, 0, [&]( int ) { boom = true; } );
+        if ( boom ) s.m_life = 0;
+        return true;
+    }
+    default: return false;
+    }
+}
+
+bool World::hitSwitch( int cx, int cy )
+{
+    // A lever hit by any of Kip's shots or beams flips its group.
+    if ( m_switchCool > 0 ) return false;
+    for ( Object &o : m_objects )
+        if ( o.m_kind == "switch" && o.m_cx == cx && o.m_cy == cy && !o.m_args.empty() && !o.m_args[0].empty() )
+        {
+            flipGroup( ( o.m_args[0][0] - 'A' ) & 7 );
+            m_switchCool = 0.6f;
+            return true;
+        }
+    return false;
 }
 
 bool World::hurtEnemy( int index, float damage, float fromX, WeaponE w, bool charged )
@@ -567,8 +944,9 @@ bool World::hurtEnemy( int index, float damage, float fromX, WeaponE w, bool cha
         return true;
     }
     // A mirror throws plain shots from the front back at the hero.
-    if ( e.m_def->m_brain == BrainE::MIRROR && ( fromX - e.m_x ) * e.m_dir > 0 && !charged && w != WeaponE::LANCER &&
-         w != WeaponE::MORTAR && w != WeaponE::ARC && e.m_frozen <= 0 )
+    bool heavy = charged || w == WeaponE::LANCER || w == WeaponE::MORTAR || w == WeaponE::ARC || w == WeaponE::GALE ||
+                 w == WeaponE::HARPOON;
+    if ( e.m_def->m_brain == BrainE::MIRROR && ( fromX - e.m_x ) * e.m_dir > 0 && !heavy && e.m_frozen <= 0 )
     {
         float dir = fromX < e.m_x ? -1.0f : 1.0f;
         enemyShoot( e, "enemy_bolt", e.m_x + dir * ( e.m_def->m_w * 0.5f + 4 ), e.cy() - 4, dir * 380.0f, 0 );
@@ -579,7 +957,6 @@ bool World::hurtEnemy( int index, float damage, float fromX, WeaponE w, bool cha
     }
     // Armour turns plain shots from the front.
     bool front = ( fromX - e.m_x ) * e.m_dir > 0;
-    bool heavy = charged || w == WeaponE::LANCER || w == WeaponE::MORTAR || w == WeaponE::ARC;
     if ( e.m_shieldFront && front && !heavy && e.m_frozen <= 0 )
     {
         effect( "spark", fromX, e.cy() );

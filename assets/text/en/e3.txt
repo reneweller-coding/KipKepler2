@@ -11,3 +11,12 @@ level.e3l9 = The Sphinx Engine
 level.e3s = The Sealed Vault
 
 sign.e3l9.boss = Answer the riddle or be stomped.|(The riddle is: dodge.)
+sign.e3.f1 = Water: 50 credits.|Shade: 80 credits.
+sign.e3.f2 = Caravan to nowhere:|leaves when the sand says so.
+sign.e3.f3 = Do not wake the sphinx.|(It is not asleep.)
+sign.e3.f4 = Sand in your gears?|Welcome to the desert.
+sign.e3.f5 = Treasury: please touch nothing.|Everything is hot.
+sign.e3.f6 = Quicksand ahead –|walk faster.
+sign.e3.f7 = The Founders built this.|Then they left. Wise.
+sign.e3.f8 = Mirage. Probably.
+sign.e3l4.weapon = SANDBLASTER: sand in their gears –|they slow down. {alt}: a wall of sand.

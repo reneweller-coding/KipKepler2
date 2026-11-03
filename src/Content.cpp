@@ -22,6 +22,11 @@ const WeaponDef Weapons[WeaponCount] = {
     { "mortar", "mortar", 0.7f, 3.5f, 380, 0, 30, 1, 0xB060FF, 600 },
     { "arc", "arc", 0.3f, 1.4f, 0, 160, 120, 2, 0x60A0FF, 700 },
     { "seeker", "seeker", 0.65f, 1.3f, 300, 800, 45, 1, 0xFF50D0, 700 },
+    // part 2: a gust that throws back, a harpoon that reels in, sand that slows, a parrot drone that shoots itself
+    { "gale", "gust", 0.35f, 0.5f, 520, 210, 60, 1, 0xB8F0FF, 450 },
+    { "harpoon", "harpoon", 0.7f, 2.6f, 760, 430, 30, 1, 0x70D0E0, 550 },
+    { "sandblaster", "sand", 0.12f, 0.35f, 460, 170, 200, 1, 0xF0C070, 450 },
+    { "parrot", "parrot", 0.6f, 0.8f, 0, 320, 40, 4, 0xFF6040, 700 },
 };
 
 // id, brain (unused for bosses), family, hp, speed, touch damage, box, score, shot, child, armour. The order is the

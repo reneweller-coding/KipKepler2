@@ -83,6 +83,10 @@ for more health).
 | Plasma mortar / Plasmamörser | Ep 3    | lobbed shell, explodes with splash (hits enemies below or above ledges) |
 | Arc caster / Bogenwerfer    | Ep 4     | short-range lightning that jumps to up to 4 nearby enemies |
 | Seeker / Sucher             | Ep 4     | three small homing missiles per shot |
+| Storm Cannon / Sturmkanone  | Ep 1 (part 2) | a gust that throws every enemy it meets back (off ledges, into pools) and blows enemy shots out of the air; alt: a gust jump -- the cannon blows down and lifts Kip, on the ground or in mid-air |
+| Harpoon / Harpune           | Ep 2 (part 2) | a harpoon on a line: it spears the first enemy and reels it in to Kip (fixed ones and bosses just take the hit); alt: three in a fan |
+| Sandblaster / Sandstrahler  | Ep 3 (part 2) | a short spray of sand grains while fire is held; what they hit runs at under half speed for 3 s; alt: a wall of sand in front that swallows enemy shots for 4 s |
+| Parrot Drone / Papageidrohne | Ep 4 (part 2) | a parrot drone that flies with Kip for 12 s and shoots at the nearest enemy in sight; with one flying, fire makes it shoot at once; alt: it dives at the nearest enemy and bursts |
 
 Power-ups (timed): `overdrive` (double fire rate and damage, 15 s), `boots` (super jump, rest of the level),
 `shield` (invulnerable, 12 s).
@@ -153,7 +157,7 @@ the hero may only leave it through the bottom (that is death).
 | Legend                     | Meaning |
 |----------------------------|---------|
 | `enemy <type> [ambush] [left] [hp=N]` | an enemy (types below). `ambush`: invisible until the hero comes within 7 tiles, then it beams in |
-| `weapon <kind>`            | a weapon pickup: `repeater`, `scatter`, `ricochet`, `cryo`, `lancer`, `mortar`, `arc`, `seeker` |
+| `weapon <kind>`            | a weapon pickup: `repeater`, `scatter`, `ricochet`, `cryo`, `lancer`, `mortar`, `arc`, `seeker`, `gale`, `harpoon`, `sandblaster`, `parrot` |
 | `power <kind>`             | power-up: `overdrive`, `boots`, `shield` |
 | `treasure <kind>`          | a specific treasure: `gem` 100, `chip` 200, `cube` 300, `idol` 500, `crown` 1000 |
 | `teleport <char>`          | entering it puts the hero on the cell of `<char>` (one way; make two for both ways); a pad the hero arrives on fires only after he has stepped off it |
@@ -221,14 +225,14 @@ Enemy sheets need at least: `idle` or `move` (fliers: `fly`), `attack` (where th
 Items (`items`, 32 x 32): `crystal` (spinning, 8 frames), `gem`, `chip`, `cube`, `idol`, `crown`, `health`,
 `health_big`, `key_blue`, `key_gold`, `ammo`, `power_overdrive`, `power_boots`, `power_shield`, and the weapon
 pickups `weapon_repeater`, `weapon_scatter`, `weapon_ricochet`, `weapon_cryo`, `weapon_lancer`, `weapon_mortar`,
-`weapon_arc`, `weapon_seeker`.
+`weapon_arc`, `weapon_seeker`, and part 2's `weapon_gale`, `weapon_harpoon`, `weapon_sandblaster`, `weapon_parrot`.
 
 Objects (`objects`, 64 x 96): `exit_closed`, `exit_open`, `checkpoint_off`, `checkpoint_on`, `teleporter`,
 `switch_off`, `switch_on`, `spring`, `spring_fire`, `sign`, `laser_emitter`.
 
 Shots (`shots`, 32 x 32): `bolt`, `bolt_charged`, `bolt_rapid`, `pellet`, `disc`, `cryo`, `laser` (beam segment
 that tiles), `mortar`, `arc` (lightning segment), `seeker`, `enemy_bolt`, `enemy_orb`, `acid`, `shard`, `missile`,
-`grenade`, `spore`.
+`grenade`, `spore`; part 2: `gust`, `harpoon` (its line is drawn by the engine), `sand`, `parrot` (not rotated, flipped).
 
 Effects (`fx`, 64 x 64): `muzzle`, `spark`, `explode_s`, `explode_m`, `explode_l` (96-px sheet `fx_big` if needed),
 `beam_in`, `dust`, `sparkle`, `pickup`, `splash`, `smoke`, `charge` (gathering energy at the muzzle),
@@ -268,7 +272,8 @@ private use area (E000 A, E001 B, E002 X, E003 Y, E004 LB, E005 RB, E006 dpad, E
 ## Sounds (assets/sound/<name>.wav, 44.1 kHz 16 bit mono, peaks <= -1 dBFS)
 
 jump, land, step, shoot, charge, charge_full, shoot_charged, shoot_repeater, shoot_scatter, shoot_ricochet,
-disc_bounce, shoot_cryo, freeze, shatter, shoot_lancer, shoot_mortar, shoot_arc, shoot_seeker, weapon_switch,
+disc_bounce, shoot_cryo, freeze, shatter, shoot_lancer, shoot_mortar, shoot_arc, shoot_seeker, shoot_gale,
+shoot_harpoon, shoot_sandblaster, shoot_parrot, weapon_switch,
 ammo, no_ammo, buy, hit_wall, hit_enemy, armour_ping, hurt, die,
 crystal, crystal_last, treasure, health, key, power, door, switch, teleport, checkpoint, exit_open, exit_enter,
 break, crumble, spring, secret, enemy_shoot, enemy_orb, acid, missile, grenade, explode_s, explode_m, explode_l,
@@ -382,7 +387,8 @@ warning stripes over what they hurt now (bright) and in the next 0.6 s (faint).
   leviathan (a sea serpent), echo (the crews' mask grown huge under the Hollow Crown); they summon their
   EnemyDef::m_child. The bomber drops its bombs from the gondola (its `muzzle` point).
 * Levels: tools/levels/gen2.py chains sections (flat, poolgap, pillars, climb, drop, updraft, mover, crumble, spring,
-  spikes, windrun, conveyor, laser) with key lofts and doors, crystal galleries, a hollow-block secret (and the warp
-  to the secret level in e1l4, e2l3, e3l5, e4l4), then enemies by placement class; every level must pass KeplerTool
+  spikes, windrun, conveyor, laser, crusher, and the puzzles vault and gate) with key lofts and doors, crystal
+  galleries, secrets (hollow blocks, hollows at the foot of the climbing shafts; the warp to the secret level in
+  e1l4, e2l3, e3l5, e4l4), then enemies by placement class (docs/LEVELS.md); every level must pass KeplerTool
   check (no traps, no way-back gaps, no deep pools) or is built again with the next seed. The boss arenas are part
   1's (tools/levels/bosses2.py), each given to the boss with the old one's fighting style.

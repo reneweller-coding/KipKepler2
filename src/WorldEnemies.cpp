@@ -140,7 +140,13 @@ void World::stepEnemies( float dt )
 void World::stepEnemy( Enemy &e, int index, float dt )
 {
     const EnemyDef &d = *e.m_def;
-    float           speed = d.m_speed * e.m_speedMul;
+    // (Sand in its gears slows it down, and it sheds a little sand.)
+    float speed = d.m_speed * e.m_speedMul * ( e.m_slowT > 0 ? 0.45f : 1.0f );
+    if ( e.m_slowT > 0 )
+    {
+        e.m_slowT -= dt;
+        if ( GetRandomValue( 0, 7 ) == 0 ) burst( e.m_x, e.top() + 6, 1, { 220, 190, 120, 255 }, 40, false, 300 );
+    }
     float           hx = heroCx(), hy = heroCy();
     float           dx = hx - e.m_x, dy = hy - e.cy();
     float           dist = std::hypot( dx, dy );

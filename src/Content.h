@@ -25,6 +25,11 @@ enum class WeaponE : int
     MORTAR,
     ARC,
     SEEKER,
+    // part 2
+    GALE,
+    HARPOON,
+    SANDBLASTER,
+    PARROT,
     COUNT
 };
 constexpr int WeaponCount = (int)WeaponE::COUNT;

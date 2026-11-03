@@ -451,7 +451,24 @@ void World::draw( Screen &s )
         {
             if ( !visible( sh.m_x, sh.m_y, 32 ) ) continue;
             float ang = std::atan2( sh.m_vy, sh.m_vx ) * RAD2DEG;
+            bool  flip = false;
             if ( sh.m_anim == "disc" || sh.m_anim == "mortar" || sh.m_anim == "grenade" || sh.m_anim == "acid" ) ang = 0;
+            if ( sh.m_anim == "parrot" ) ang = 0, flip = sh.m_mode == 1 ? m_face < 0 : sh.m_vx < 0;
+            if ( !sh.m_enemy && sh.m_weapon == WeaponE::HARPOON && sh.m_mode != 3 && !glow )
+            {
+                // The harpoon's line back to the gun.
+                Vector2 mz = hero.point( "muzzle", { 22, -26 } );
+                Vector2 a = { sx( m_hero.m_x + mz.x * m_face ), sy( m_hero.m_y + mz.y ) }, b = { sx( sh.m_x ), sy( sh.m_y ) };
+                DrawLineEx( a, b, 2.0f, { 40, 50, 60, 255 } );
+                DrawLineEx( a, b, 1.0f, { 170, 190, 200, 255 } );
+            }
+            if ( !sh.m_enemy && sh.m_weapon == WeaponE::SANDBLASTER && sh.m_mode == 3 )
+            {
+                // The wall of sand: a swirling column (its grains are particles).
+                float f = std::min( 1.0f, sh.m_life * 2 );
+                DrawRectangle( (int)sx( sh.m_x - 16 ), (int)sy( sh.m_y - 46 ), 32, 86, ColorAlpha( { 210, 175, 110, 255 }, 0.35f * f ) );
+                continue;
+            }
             if ( shots.m_standIn )
             {
                 Color c = sh.m_enemy ? Color{ 255, 80, 60, 255 } : colourOf( weapon( sh.m_weapon ).m_colour );
@@ -459,10 +476,10 @@ void World::draw( Screen &s )
                 continue;
             }
             int fr = shots.frame( sh.m_anim, sh.m_t );
-            shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), false, WHITE, false, ang );
-            if ( glow && !shots.m_hasGlow ) shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), false, { 160, 160, 160, 255 }, false, ang );
+            shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), flip, WHITE, false, ang );
+            if ( glow && !shots.m_hasGlow ) shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), flip, { 160, 160, 160, 255 }, false, ang );
             else if ( glow )
-                shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), false, WHITE, true, ang );
+                shots.draw( fr, sx( sh.m_x ), sy( sh.m_y ), flip, WHITE, true, ang );
         }
         // Beams.
         for ( const Beam &b : m_beams )
@@ -576,7 +593,11 @@ void World::draw( Screen &s )
         lamp( l.m_x, l.m_y, l.m_r, l.m_c, k );
     }
     for ( const Shot &sh : m_shots )
+    {
+        // (Sand, a harpoon and the parrot are no lights.)
+        if ( !sh.m_enemy && ( sh.m_weapon == WeaponE::SANDBLASTER || sh.m_weapon == WeaponE::HARPOON || sh.m_anim == "parrot" ) ) continue;
         lamp( sh.m_x, sh.m_y, sh.m_charged ? 70.0f : 40.0f, sh.m_enemy ? Color{ 255, 90, 70, 255 } : colourOf( weapon( sh.m_weapon ).m_colour ), 0.8f );
+    }
     for ( const Pickup &p : m_pickups )
         if ( !p.m_taken && p.m_kind == PickE::CRYSTAL ) lamp( p.m_x, p.m_y, 44, { 120, 220, 255, 255 }, 0.6f );
     for ( const Effect &e : m_effects )

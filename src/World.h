@@ -83,6 +83,11 @@ struct Shot
     std::vector<int> m_hit;     ///< enemies a piercing shot already hit
     bool        m_dead = false;
     int         m_hits = 0;     ///< enemies hit so far (the ricochet award)
+    // Part 2's weapons (World::stepSpecial): gust 1; harpoon 1 flying, 2 reeling in, 3 stuck in a wall; sand 3 a wall
+    // of sand; parrot 1 flying with Kip, 2 diving.
+    int   m_mode = 0;
+    float m_aux = 0;    ///< a timer, by the mode
+    float m_hold = 0;   ///< the gust's reach
 };
 
 struct Enemy
@@ -105,6 +110,7 @@ struct Enemy
     float           m_homeX = 0, m_homeY = 0;
     float           m_shootT = 0;
     float           m_frozen = 0;       ///< seconds left as an ice block
+    float           m_slowT = 0;        ///< seconds left with sand in its gears (the sandblaster): slower
     int             m_parent = -1;
     int             m_children = 0;
     bool            m_ground = false;
@@ -385,6 +391,7 @@ public:
     float                  m_gustX = 0;   ///< fans' gusts on the hero this step (px/s, + right), applied in the next
     int m_loadedPickups = 0, m_loadedEnemies = 0;   ///< the level's own (not dropped or beamed in later)
     int m_noteN = 0;                                ///< steps since the cells and enemies on screen were noted
+    float m_sandSfx = -1;                           ///< when the sandblaster last hissed
 
 private:
     void step( float dt, const Controls &c );
@@ -399,6 +406,8 @@ private:
     void stepCamera( float dt, bool snap = false );
     void fire();
     void fireAlt();
+    bool hitSwitch( int cx, int cy );
+    bool stepSpecial( Shot &s, float dt, std::vector<Shot> &born );
     void enemyShoot( Enemy &e, const std::string &kind, float x, float y, float vx, float vy );
     void hurtHero( float amount, float fromX, const std::string &cause );
     void killHero( const std::string &cause );

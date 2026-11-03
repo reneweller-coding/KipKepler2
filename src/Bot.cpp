@@ -472,7 +472,8 @@ void Bot::fight( const World &w, Controls &c )
         float dx = e.m_x - hx, dy = e.cy() - hy;
         // (A mirror facing the hero throws plain shots back: not at it, unless the weapon is a heavy one.)
         bool mirror = e.m_def->m_brain == BrainE::MIRROR && ( hx - e.m_x ) * e.m_dir > 0 &&
-                      w.m_weapon != WeaponE::LANCER && w.m_weapon != WeaponE::MORTAR && w.m_weapon != WeaponE::ARC;
+                      w.m_weapon != WeaponE::LANCER && w.m_weapon != WeaponE::MORTAR && w.m_weapon != WeaponE::ARC &&
+                      w.m_weapon != WeaponE::GALE && w.m_weapon != WeaponE::HARPOON;
         if ( !mirror && dx * w.m_face > -4 && std::fabs( dx ) < 300 && std::fabs( dy ) < e.m_def->m_h * 0.5f + 10 )
             front = true;
         if ( std::fabs( dx ) < 30 && dy < -20 && dy > -260 ) above = true;
@@ -944,8 +945,10 @@ Controls Bot::think( const World &w )
 
     case ModeE::SHOOT:
     {
+        // A lever is shot with the blaster (some weapons do not reach that far, or seek enemies only).
         int dir = m_edge.m_prim == -2 ? -1 : m_edge.m_prim == -3 ? 1 : 0;
-        if ( dir && w.m_face != dir ) ( dir > 0 ? c.m_right : c.m_left ) = true;
+        if ( w.m_weapon != WeaponE::BLASTER ) c.m_nextWeapon = true;
+        else if ( dir && w.m_face != dir ) ( dir > 0 ? c.m_right : c.m_left ) = true;
         else
         {
             c.m_up = dir == 0;
@@ -953,7 +956,7 @@ Controls Bot::think( const World &w )
             c.m_firePressed = m_modeT < dt * 1.5f || m_fireT <= 0;
             if ( c.m_firePressed ) m_fireT = 0.3f;
         }
-        if ( m_modeT > 0.6f ) m_mode = ModeE::PLAN;
+        if ( m_modeT > 1.2f ) m_mode = ModeE::PLAN;
         break;
     }
 

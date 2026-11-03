@@ -402,7 +402,9 @@ void App::go( StateE s, int cursor )
 void App::grantEpisodeWeapons( int episode )
 {
     // Starting a later episode, Kip has what the earlier ones gave him.
-    static const WeaponE got[5][2] = { {}, {}, { WeaponE::REPEATER, WeaponE::SCATTER }, { WeaponE::RICOCHET, WeaponE::CRYO }, { WeaponE::LANCER, WeaponE::MORTAR } };
+    static const WeaponE got[5][3] = { {}, {}, { WeaponE::REPEATER, WeaponE::SCATTER, WeaponE::GALE },
+                                       { WeaponE::RICOCHET, WeaponE::CRYO, WeaponE::HARPOON },
+                                       { WeaponE::LANCER, WeaponE::MORTAR, WeaponE::SANDBLASTER } };
     for ( int e = 2; e <= episode; ++e )
         for ( WeaponE w : got[e] )
             if ( !m_progress.has( w ) )
@@ -1228,12 +1230,17 @@ void App::draw()
         for ( int w = 0; w < WeaponCount; ++w )
             if ( m_progress.has( (WeaponE)w ) ) rows.push_back( w );
         rows.push_back( 100 ), rows.push_back( 101 ), rows.push_back( 102 );
-        drawPanel( (int)cx - 260, 62, 520, (int)rows.size() * 20 + 14 );
+        // With many weapons the list scrolls: as many rows as fit above the line at the bottom, the cursor's in the middle.
+        int n = std::min( (int)rows.size(), std::max( 6, ( m_screen.m_h - 126 ) / 20 ) );
+        int first = std::clamp( m_cursor - n / 2, 0, (int)rows.size() - n );
+        drawPanel( (int)cx - 260, 62, 520, n * 20 + 14 );
+        if ( first > 0 ) drawText( "^", cx + 266, 70, { 255, 200, 90, 255 } );
+        if ( first + n < (int)rows.size() ) drawText( "v", cx + 266, 70.0f + ( n - 1 ) * 20, { 255, 200, 90, 255 } );
         const Sheet &hud = assets().sheetIn( "ui", "hud" );
-        for ( size_t i = 0; i < rows.size(); ++i )
+        for ( size_t i = first; i < (size_t)( first + n ); ++i )
         {
             int         r = rows[i];
-            float       y = 70.0f + i * 20;
+            float       y = 70.0f + ( i - first ) * 20;
             bool        sel = (int)i == m_cursor;
             Color       c = sel ? Color{ 255, 230, 120, 255 } : Color{ 210, 220, 240, 255 };
             std::string label, value, about;

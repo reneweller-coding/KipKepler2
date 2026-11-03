@@ -33,3 +33,11 @@ anim missile 16 loop 44 45
 # grenade: tumbling, blinking
 anim grenade 12 loop 46 47 48 49
 anim spore 8 loop 50 51 52 53
+# gust: storm cannon gust
+anim gust 16 loop 54 55 56 57
+# harpoon: harpoon (its line is drawn by the engine)
+anim harpoon 12 loop 58 59
+# sand: sandblaster grains
+anim sand 16 loop 60 61
+# parrot: parrot drone, flapping (not rotated; the engine flips it)
+anim parrot 12 loop 62 63 64 65

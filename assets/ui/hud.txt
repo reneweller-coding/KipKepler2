@@ -23,5 +23,9 @@ anim weapon_lancer 1 loop 18
 anim weapon_mortar 1 loop 19
 anim weapon_arc 1 loop 20
 anim weapon_seeker 1 loop 21
+anim weapon_gale 1 loop 22
+anim weapon_harpoon 1 loop 23
+anim weapon_sandblaster 1 loop 24
+anim weapon_parrot 1 loop 25
 anim heart 1 loop 1
 anim star 1 loop 4

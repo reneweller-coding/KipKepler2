@@ -181,6 +181,68 @@ def seeker(i):
     return done(r, outline=True)
 
 
+# ---------------------------------------------------------------------------------------------------------- part 2
+
+def gust(i, n=4):
+    """A gust of wind flying right: curling streaks of air with a curl at the head."""
+    c = canvas()
+    for k in range(4):
+        y = -5.5 + 3.6 * k
+        x0 = -13 + 2 * ((k + i) % 3)
+        ph = i * 1.4 + k * 0.9
+        pts = [(x, y + 1.1 * math.sin(x * 0.35 + ph)) for x in np.linspace(x0, 6 - abs(k - 1.5) * 2, 7)]
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            c.fill(c.capsule(ax, ay, bx, by, 0.75) < 0, ("ice:4", "ice:5", "ice:6", "ice:5")[k], glow=True, line=False)
+    R, TH = c.polar(6.5, 0)
+    a0 = i * 2 * math.pi / n
+    curl = (np.abs(R - 3.8) < 0.8) & (np.cos(TH - a0) > -0.3)
+    c.fill(curl, "white", glow=True, line=False)
+    return done(c)
+
+
+def harpoon(i):
+    shape = Union(Capsule((-10.0, 0, 0), (5.0, 0, 0), 0.7).m("sh_steel"),
+                  Cone(1.7, 0.1, 3.6).m("sh_white").rot(0, 0, -90).at(7.0, 0, 0),
+                  Box(1.8, 0.35, 0.35).m("sh_steel").rot(0, 0, 35).at(4.4, 1.1, 0),
+                  Box(1.8, 0.35, 0.35).m("sh_steel").rot(0, 0, -35).at(4.4, -1.1, 0),
+                  Torus(1.1, 0.35).m("sh_dark").rot(0, 0, 90).at(-10.4, 0, 0)).rot(15 + 20 * (i % 2), 0, 0)
+    return done(render([Part(shape)], SIZE, ANCHOR, ss=SS), outline=True)
+
+
+def sand(i):
+    """A spray of sand grains with a dusty tail."""
+    c = canvas()
+    n = fbm(c.X + i * 5, c.Y * 1.6, 0.35, 3, 7)
+    dust = (c.capsule(-13, 0, -2, 0, 0.6, 2.6) < 0) & (n > 0.45)
+    c.fill(dust, "tan:3", line=False)
+    rng = np.random.default_rng(41 + i)
+    for k in range(6):
+        x, y = rng.uniform(-6, 5), rng.uniform(-3.2, 3.2)
+        c.fill(c.circle(x, y, rng.uniform(0.8, 1.4)) < 0, ("tan:4", "tan:6", "yellow:5")[k % 3], line=False)
+    return done(c, outline=False)
+
+
+def parrot(i, n=4):
+    """Vesper's parrot drone, facing right: red body, green wing flapping, a yellow beak, an antenna."""
+    c = canvas()
+    X, Y = c.X, c.Y
+    c.fill(c.polygon([(-3, -1), (-13, -7), (-11.5, -3.5), (-3, 1.5)]) < 0, "blue:4")
+    c.fill(c.polygon([(-3, -1), (-12, -8.5), (-12.5, -7), (-3, 0)]) < 0, "cyan:4")
+    body = np.hypot((X + 0.5) / 6.2, (Y + 0.8) / 4.6) < 1
+    c.fill(body, "red:4")
+    c.fill(body & (Y < -2.6), "red:3")
+    c.fill(c.circle(5.2, 3.2, 3.4) < 0, "red:5")
+    c.fill(c.polygon([(7.6, 4.0), (11.8, 2.2), (8.2, 0.8)]) < 0, "yellow:5")
+    c.fill(c.circle(5.9, 4.2, 1.25) < 0, "white", line=False)
+    c.fill(c.circle(6.3, 4.2, 0.6) < 0, "slate:1", line=False)
+    c.fill(c.capsule(4.0, 6.2, 2.6, 10.0, 0.35) < 0, "slate:4", line=False)
+    c.fill(c.circle(2.6, 10.2, 0.8) < 0, "yellow:6", glow=True, line=False)
+    tip = (9.0, 3.5, -3.0, 3.5)[i % n]
+    c.fill(c.polygon([(-4.0, 1.5), (2.5, 2.0), (-1.0, tip), (-6.0, tip * 0.8)]) < 0, "green:4")
+    c.fill(c.polygon([(-3.0, 1.6), (1.5, 1.9), (-1.2, tip * 0.7)]) < 0, "green:5")
+    return done(c, outline=True)
+
+
 # ---------------------------------------------------------------------------------------------------------- enemy
 
 def enemy_bolt(i):
@@ -286,6 +348,11 @@ ANIMS = [
     ("missile", 16, "loop", 2, missile, ""),
     ("grenade", 12, "loop", 4, grenade, "tumbling, blinking"),
     ("spore", 8, "loop", 4, spore, ""),
+    # part 2's weapons (appended, the indices above stay)
+    ("gust", 16, "loop", 4, gust, "storm cannon gust"),
+    ("harpoon", 12, "loop", 2, harpoon, "harpoon (its line is drawn by the engine)"),
+    ("sand", 16, "loop", 2, sand, "sandblaster grains"),
+    ("parrot", 12, "loop", 4, parrot, "parrot drone, flapping (not rotated; the engine flips it)"),
 ]
 
 

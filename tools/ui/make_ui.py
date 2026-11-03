@@ -594,6 +594,65 @@ def icon_seeker():
     return L
 
 
+# --- part 2's weapons
+
+def icon_gale():
+    L = Layer(S, S)
+    gun_base(L, m_poly(S, S, [(3, 13), (12, 13), (13, 14), (13, 20), (3, 20), (2, 19), (2, 14)]))
+    fan = m_ellipse(S, S, (11, 7, 21, 26))
+    bevel(L, fan, "ice", 4, light=2, dark=-2)
+    L.paint(m_ellipse(S, S, (13, 10, 19, 23)), R["cyan"][5], True)
+    L.paint(m_rect(S, S, 15, 11, 16, 22) | m_rect(S, S, 13, 16, 19, 17), R["ice"][7], True)
+    gun_base(L, m_poly(S, S, [(20, 12), (27, 14), (27, 19), (20, 21)]), base=3)
+    for x, y in ((29, 12), (30, 16), (29, 21)):
+        L.paint(m_rect(S, S, x - 1, y, x + 1, y), R["ice"][6], True)
+    L.paint(m_rect(S, S, 5, 21, 9, 26), R["slate"][3])
+    outline(L)
+    return L
+
+
+def icon_harpoon():
+    L = Layer(S, S)
+    gun_base(L, m_poly(S, S, [(2, 13), (14, 13), (15, 14), (15, 20), (2, 20), (1, 19), (1, 14)]))
+    gun_base(L, m_rect(S, S, 15, 15, 22, 18), base=3)
+    L.paint(m_rect(S, S, 22, 16, 26, 17), R["steel"][6])
+    L.paint(m_poly(S, S, [(26, 13), (31, 16), (31, 17), (26, 20)]), R["steel"][7], True)
+    L.paint(m_ellipse(S, S, (6, 20, 13, 27)), R["teal"][3])
+    L.paint(m_ellipse(S, S, (8, 22, 11, 25)), R["teal"][5])
+    L.paint(m_rect(S, S, 4, 15, 12, 16), R["teal"][5], True)
+    outline(L)
+    return L
+
+
+def icon_sandblaster():
+    L = Layer(S, S)
+    gun_base(L, m_poly(S, S, [(3, 15), (17, 15), (18, 16), (18, 22), (3, 22), (2, 21), (2, 16)]))
+    hopper = m_poly(S, S, [(5, 5), (15, 5), (13, 15), (7, 15)])
+    bevel(L, hopper, "tan", 4, light=2, dark=-2)
+    L.paint(m_rect(S, S, 6, 6, 14, 8), R["yellow"][5], True)
+    gun_base(L, m_rect(S, S, 18, 17, 24, 20), base=3)
+    L.paint(m_poly(S, S, [(24, 15), (29, 13), (29, 24), (24, 22)]), R["tan"][5])
+    for x, y in ((30, 15), (31, 19), (30, 22)):
+        L.paint(m_rect(S, S, x, y, x, y), R["yellow"][6], True)
+    L.paint(m_rect(S, S, 6, 23, 10, 28), R["slate"][3])
+    outline(L)
+    return L
+
+
+def icon_parrot():
+    L = Layer(S, S)
+    gun_base(L, m_rect(S, S, 4, 20, 22, 24), base=3)
+    L.paint(m_rect(S, S, 6, 25, 10, 29), R["slate"][3])
+    L.paint(m_poly(S, S, [(4, 14), (10, 12), (10, 15), (3, 18)]), R["blue"][4])
+    L.paint(m_ellipse(S, S, (8, 9, 19, 19)), R["red"][4])
+    L.paint(m_ellipse(S, S, (15, 4, 23, 12)), R["red"][5])
+    L.paint(m_poly(S, S, [(22, 7), (27, 9), (22, 11)]), R["yellow"][5], True)
+    L.paint(m_rect(S, S, 18, 6, 19, 7), WHITE)
+    L.paint(m_ellipse(S, S, (9, 12, 16, 17)), R["green"][4])
+    outline(L)
+    return L
+
+
 HUD = [
     ("crystal", icon_crystal),
     ("health", icon_health),
@@ -617,6 +676,10 @@ HUD = [
     ("weapon_mortar", icon_mortar),
     ("weapon_arc", icon_arc),
     ("weapon_seeker", icon_seeker),
+    ("weapon_gale", icon_gale),
+    ("weapon_harpoon", icon_harpoon),
+    ("weapon_sandblaster", icon_sandblaster),
+    ("weapon_parrot", icon_parrot),
 ]
 ALIASES = {"heart": "health", "star": "score"}
 

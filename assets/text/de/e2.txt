@@ -11,3 +11,12 @@ level.e2l9 = Der Leviathan
 level.e2s = Perlengrotte
 
 sign.e2l9.boss = BADEN VERBOTEN.|Hier wohnt etwas Großes.
+sign.e2.f1 = Schwimmkurs:|fällt wegen Säure aus.
+sign.e2.f2 = Bitte den gefundenen Schatz|zurückgeben. (Scherz.)
+sign.e2.f3 = Krabben haben Vorfahrt.
+sign.e2.f4 = Niedrigwasser: 1902.|Hochwasser: seitdem immer.
+sign.e2.f5 = Der Leviathan hat keinen Hunger.|Der Leviathan hat IMMER Hunger.
+sign.e2.f6 = Blasen steigen auf.|Du solltest das auch.
+sign.e2.f7 = Versunkene Bibliothek:|alle Bücher durchgeweicht.
+sign.e2.f8 = X markiert die Stelle.|Es gibt sehr viele X.
+sign.e2l3.weapon = HARPUNE: einen aufspießen und heranziehen.|{alt}: drei auf einmal.

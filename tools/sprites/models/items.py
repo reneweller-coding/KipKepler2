@@ -82,7 +82,15 @@ WEAPON = {
     "arc": (["blue:2", "blue:3", "blue:4", "blue:5", "blue:6"], ["cyan:5", "cyan:6", "white"]),
     "seeker": (["magenta:2", "magenta:3", "magenta:4", "magenta:5", "magenta:6"], ["crimson:4", "rose:6", "white"]),
 }
-for k, (body, glow) in WEAPON.items():
+# part 2's own (their pickups appended after the lore pad, so the indices above stay)
+WEAPON2 = {
+    "gale": (["blue:2", "ice:3", "ice:4", "ice:5", "ice:6"], ["cyan:5", "ice:6", "white"]),
+    "harpoon": (["teal:2", "teal:3", "teal:4", "teal:5", "teal:6"], ["steel:6", "steel:7", "white"]),
+    "sandblaster": (["tan:2", "tan:3", "tan:4", "tan:5", "tan:6"], ["orange:4", "yellow:5", "yellow:6"]),
+    "parrot": (["crimson:2", "red:3", "red:4", "red:5", "orange:5"], ["yellow:4", "yellow:6", "white"]),
+}
+material("wp_green", ["green:2", "green:3", "green:4", "green:5"], bands=[-0.3, 0.15, 0.65])
+for k, (body, glow) in list(WEAPON.items()) + list(WEAPON2.items()):
     material(f"wp_{k}", body, bands=[-0.45, -0.05, 0.35, 0.75], line="outline", line_lit=body[0])
     material(f"wp_{k}_glow", glow, style="emit", bands=[0.35, 0.8], prio=2.0)
 material("wp_red", ["crimson:2", "red:3", "red:4", "red:5"], bands=[-0.3, 0.15, 0.65])
@@ -362,6 +370,29 @@ def weapon(t, kind):
         parts += [Box(1.7, 0.45, 0.6).m("it_steel").rot(0, 0, 12).at(8.4, 1.1, 0),
                   Box(1.7, 0.45, 0.6).m("it_steel").rot(0, 0, -12).at(8.4, -1.1, 0),
                   Box(2.4, 0.45, 2.1).m(B).at(-4.2, 1.4, 0), grip]
+    elif kind == "gale":     # a turbine gun: a fan housing narrowing to a nozzle
+        parts = [Box(4.2, 2.2, 2.0, r=0.9).m(B).at(-3.6, 0, 0),
+                 Cylinder(3.0, 1.0).m(B).rot(0, 0, -90).at(1.6, 0.2, 0),
+                 ring_x(3.0, 0.5, 2.6, 0.2).m("it_dark"),
+                 Cylinder(2.3, 0.3).m(G).rot(0, 0, -90).at(2.8, 0.2, 0),
+                 Cone(2.4, 1.3, 2.0).m(B).rot(0, 0, -90).at(4.8, 0.2, 0), grip]
+    elif kind == "harpoon":  # a long barrel, the harpoon's barbed tip poking out, a coil of line
+        parts = [Box(4.6, 2.0, 2.0, r=0.8).m(B).at(-3.6, 0, 0),
+                 bar_x(1.0, -1.0, 5.6, 0.3).m(B), bar_x(0.45, 5.0, 8.6, 0.3).m("it_steel"),
+                 Cone(1.1, 0.1, 2.0).m(G).rot(0, 0, -90).at(9.4, 0.3, 0),
+                 Cylinder(1.4, 0.8).m("it_dark").rot(90, 0, 0).at(-1.0, -2.0, 0), grip]
+    elif kind == "sandblaster":  # a hopper of glowing sand on top, a wide nozzle
+        parts = [Box(4.6, 2.2, 2.2, r=0.9).m(B).at(-1.6, 0, 0),
+                 Cone(1.0, 2.4, 2.4).m(B).at(-2.0, 2.8, 0), Cylinder(2.1, 0.35).m(G).at(-2.0, 4.0, 0),
+                 bar_x(0.9, 3.0, 7.4, -0.2).m("it_steel"),
+                 Cone(0.9, 1.7, 1.4).m(B).rot(0, 0, -90).at(8.0, -0.2, 0), grip]
+    elif kind == "parrot":   # a little launcher with the parrot drone perched on it
+        parts = [Box(4.4, 1.8, 2.0, r=0.8).m("it_dark").at(-1.0, -1.4, 0),
+                 bar_x(0.45, -3.0, 4.0, 0.6).m("it_steel"),
+                 Ellipsoid(2.3, 1.7, 1.5).m(B).at(0.4, 2.5, 0), Sphere(1.3).m(B).at(2.6, 3.9, 0),
+                 Cone(0.7, 0.05, 1.3).m(G).rot(0, 0, -90).at(4.2, 3.8, 0),
+                 Ellipsoid(1.9, 0.9, 0.5).m("wp_green").rot(0, 0, 10).at(-0.2, 2.6, 1.2),
+                 Box(2.2, 0.4, 0.5).m("wp_green").rot(0, 0, -30).at(-2.4, 1.6, 0), grip]
     else:                    # seeker: missile pod, three missiles poking out
         pod = Box(5.0, 3.6, 3.2, r=1.0).m(B)
         parts = [pod, Box(1.5, 0.9, 1.0, r=0.4).m("it_dark").at(-1.0, 4.2, 0),
@@ -477,7 +508,7 @@ ANIMS = [
 ] + [(f"weapon_{k}", 8, "loop", 6, "") for k in WEAPON] + [
     # second round: appended, so the indices above stay as they are
     ("lore", 8, "loop", 8, "logbook page: holo datapad, the Beacon glyph floats above it"),
-]
+] + [(f"weapon_{k}", 8, "loop", 6, "part 2") for k in WEAPON2]
 
 
 def frame(job):

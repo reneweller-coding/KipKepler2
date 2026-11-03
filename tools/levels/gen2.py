@@ -1,6 +1,6 @@
 """KIP KEPLER II's level builder: every level is a chain of hand-shaped sections (a pool gap, pillars over a pool, a
 ladder up or down, an updraft shaft, a mover over a pool, a crumbling bridge, a spring, spikes, conveyors, a laser
-fence, a key loft, a secret chamber ...) laid left to right with its floor rising and falling, then filled with the
+fence, a crusher hall, a teleporter vault, a lever puzzle, a key loft, secret hollows ...) laid left to right with its floor rising and falling, then filled with the
 episode's enemies, crystals, treasure, health and signs. The checker (KeplerTool check) must pass every level --
 all crystals and the exit reachable, no traps, no way-back gaps, every pool left with at most two hits; a level that
 fails is built again with the next seed.
@@ -44,16 +44,28 @@ EPISODES = {
 # Sections each episode likes (weights).
 SECTIONS = {
     1: {"flat": 3, "poolgap": 3, "pillars": 2, "climb": 2, "updraft": 3, "drop": 2, "mover": 2, "crumble": 1, "spring": 1,
-        "spikes": 1, "windrun": 2, "laser": 1},
+        "spikes": 1, "windrun": 2, "laser": 1, "crusher": 1},
     2: {"flat": 3, "poolgap": 3, "pillars": 3, "climb": 2, "updraft": 2, "drop": 2, "mover": 2, "crumble": 2, "spring": 1,
-        "spikes": 1},
+        "spikes": 1, "crusher": 1},
     3: {"flat": 3, "poolgap": 3, "pillars": 2, "climb": 2, "drop": 2, "mover": 1, "crumble": 3, "spring": 2, "spikes": 2,
-        "windrun": 2},
+        "windrun": 2, "crusher": 3},
     4: {"flat": 3, "poolgap": 2, "pillars": 2, "climb": 2, "updraft": 1, "drop": 2, "mover": 3, "crumble": 1, "spring": 1,
-        "spikes": 1, "conveyor": 3, "laser": 2},
+        "spikes": 1, "conveyor": 3, "laser": 2, "crusher": 2},
 }
 WEAPONS = {"e1l3": "repeater", "e1l6": "scatter", "e2l2": "ricochet", "e2l5": "cryo", "e3l2": "lancer", "e3l6": "mortar",
-           "e4l2": "arc", "e4l5": "seeker"}
+           "e4l2": "arc", "e4l5": "seeker",
+           # part 2's own
+           "e1l5": "gale", "e2l3": "harpoon", "e3l4": "sandblaster", "e4l3": "parrot"}
+NEW_WEAPONS = ("gale", "harpoon", "sandblaster", "parrot")   # (a sign beside them says what they do)
+SPECIALS = ["chip", "cube", "idol", "crown"]
+POWERS = ["overdrive", "shield", "boots"]
+FLAVOUR = 8   # flavour signs per episode: sign.e<N>.f1 ... f8 (tools/story/texts_world.py)
+LIGHT = {"rig": "orange", "sunken": "cyan", "vault": "yellow", "crown": "yellow", "sky": "warm", "reef": "cyan",
+         "dunes": "warm", "wreck": "orange"}
+# Kinds that do not guard a vault (fixed guns, burrowers, mirrors).
+NO_GUARD = {"sunturret", "sandshark", "echoeye", "deflector"}
+# Rooms a key door may stand in (its column 1 is a plain bank there).
+DOOR_ROOMS = ("flat", "poolgap", "spikes", "conveyor", "crumble", "pillars", "mover")
 
 
 class Level:
@@ -76,6 +88,9 @@ class Level:
         self.crystals = 0
         self.signs = []        # (x, y, key)
         self.rooms = []        # (kind, x0, x1, floor)
+        self.gates = []        # (x, floor row, toggle char): lever walls, built after the sections
+        self.groups = 0        # lever groups used (A, B, ...)
+        self.switch_sign = self.teleport_sign = self.crusher_sign = stage > 2
 
     # -- cells -----------------------------------------------------------------------------------------------------
     def set(self, x, y, ch):
@@ -109,8 +124,24 @@ class Level:
                     self.kinds[text] = c
                     break
             else:
-                raise RuntimeError("legend full")
+                raise ValueError("legend full")
         return self.kinds[text]
+
+    def pair(self):
+        """Two fresh legend characters for a teleporter pair, each pad beaming to the other."""
+        free = [c for c in LEGEND_CHARS if c not in self.legend]
+        if len(free) < 2:
+            raise ValueError("legend full")
+        a, b = free[0], free[1]
+        self.legend[a], self.legend[b] = "teleport %s" % b, "teleport %s" % a
+        return a, b
+
+    def group(self):
+        """The next lever group's letter."""
+        if self.groups >= 8:
+            raise ValueError("lever groups used up")
+        self.groups += 1
+        return "ABCDEFGH"[self.groups - 1]
 
     def free(self, x, y):
         return self.g[y][x] in (" ", ".")
@@ -193,6 +224,8 @@ def sec_poolgap(L, x, fy):
     note_air(L, x + 1, x + w - 1, max(top + 1, fy - 6), fy - 3)
     ceiling_of(L, x, x + w, top)
     L.place(x + a + gap // 2, fy - 3, "*")
+    for k in (-1, 1):
+        L.place(x + a + gap // 2 + k, fy - 3, "$")
     return w, fy
 
 
@@ -268,8 +301,41 @@ def sec_climb(L, x, fy, up=True):
     ceiling_of(L, x, x + sw, top)
     for px, py in plats[::2]:
         L.place(px + 1, py - 2, "*" if r.random() < 0.6 else "$")
+    # a secret hollow at the shaft's foot, behind a fake wall: in the rock under the far ledge (up) or in the ledge he
+    # came in on (down)
+    if r.random() < 0.55:
+        if up:
+            hollow(L, x + sw + 1, x + sw + 3, x + sw, lo)
+        else:
+            hollow(L, x, x + 2, x + 2, lo)
     out = hi if up else lo
     return sw, out
+
+
+def hollow(L, x0, x1, xw, fy, extra=None):
+    """A secret hollow on floor row fy: cells x0..x1-1, two rows high, behind a fake wall in column xw. Its upper row
+    is the secret zone, the lower one holds treasure and `extra` at the far end."""
+    cells = [(xx, yy) for xx in range(min(x0, xw), max(x1, xw + 1)) for yy in (fy - 2, fy - 1)]
+    if any(L.g[yy][xx] != "#" for xx, yy in cells) or any(L.g[fy - 3][xx] != "#" for xx in range(x0, x1)):
+        return False
+    extra = extra or secret_extra(L)
+    for yy in (fy - 2, fy - 1):
+        L.set(xw, yy, "X")
+    far = x1 - 1 if x0 > xw else x0
+    for xx in range(x0, x1):
+        L.set(xx, fy - 2, "?")
+        L.set(xx, fy - 1, extra if xx == far else "$")
+    return True
+
+
+def secret_extra(L):
+    """What a secret holds besides its treasure: big health, a power-up or a special treasure."""
+    k = L.rng.random()
+    if k < 0.35:
+        return "H"
+    if k < 0.65:
+        return L.char("power %s" % L.rng.choice(POWERS))
+    return L.char("treasure %s" % L.rng.choice(SPECIALS))
 
 
 def sec_drop(L, x, fy):
@@ -312,6 +378,9 @@ def sec_mover(L, x, fy):
     for k in range(mw):
         L.set(x + a + k, fy, m)
     L.place(x + a + span // 2, fy - 4, "*")
+    # treasure at head height along the ride
+    for xx in range(x + a + 1, x + a + span - 1, 3):
+        L.place(xx, fy - 2, "$")
     ep = EPISODES[L.ep]
     if ep["rider"] and r.random() < 0.6:
         L.set(x + a + 1, fy - 1, L.char("enemy %s" % ep["rider"]))
@@ -332,6 +401,8 @@ def sec_crumble(L, x, fy):
         L.set(x + a + k, fy, "_")
     walkable(L, x, x + w, fy)
     L.place(x + a + span // 2, fy - 3, "*")
+    for xx in range(x + a, x + a + span, 2):
+        L.place(xx, fy - 2, "$")
     note_air(L, x + 2, x + w - 2, max(top + 1, fy - 6), fy - 3)
     ceiling_of(L, x, x + w, top)
     return w, fy
@@ -370,6 +441,7 @@ def sec_spikes(L, x, fy):
         L.hazard_x.add(xx)
     walkable(L, x, x + a, fy), walkable(L, x + a + sp, x + w, fy)
     L.place(x + a + sp // 2, fy - 4, "$")
+    L.place(x + a - 1, fy - 3, "$"), L.place(x + a + sp, fy - 3, "$")
     note_air(L, x + 2, x + w - 2, max(top + 1, fy - 6), fy - 3)
     ceiling_of(L, x, x + w, top)
     return w, fy
@@ -406,6 +478,8 @@ def sec_conveyor(L, x, fy):
         L.set(xx, fy, c)
     walkable(L, x, x + w, fy)
     L.place(x + w // 2, fy - 3, "*")
+    for xx in range(x + 3, x + w - 3, 3):
+        L.place(xx, fy - 1, "$")
     note_air(L, x + 2, x + w - 2, max(top + 1, fy - 6), fy - 3)
     ceiling_of(L, x, x + w, top)
     return w, fy
@@ -428,29 +502,140 @@ def sec_laser(L, x, fy):
         L.set(xx, top_air, L.char("laser v %.1f %.1f %.1f" % (on, off, k * 0.8)))
     walkable(L, x, x + w, fy)
     L.place(x + w // 2, fy - 3, "*")
+    for xx in (x + 2, x + 6, x + w - 3):
+        L.place(xx, fy - 1, "$")
     if L.stage <= 3 and L.ep in (1, 4):
         L.signs.append((x + 1, fy - 1, "laser"))
     return w, fy
 
 
+def sec_vault(L, x, fy):
+    """A stretch with a teleporter pad on a ledge over the way (walking under it never beams); the pad beams Kip into
+    a sealed vault deep in the rock below and back: rows of treasure, a special one, a power-up, now and then a
+    guard."""
+    r = L.rng
+    w = r.randint(12, 14)
+    top = L.sky_top(fy) if L.outdoor else fy - 9
+    L.air(x, x + w, top, fy)
+    walkable(L, x, x + w, fy)
+    px = x + r.randint(4, w - 7)
+    for k in range(3):
+        L.set(px + k, fy - 3, "-")
+    walkable(L, px, px + 3, fy - 3)
+    vf = fy + r.randint(9, 12)
+    vx0, vx1 = x + 1, x + w - 1
+    for yy in range(vf - 4, vf):
+        for xx in range(vx0, vx1):
+            if L.g[yy][xx] != "#":
+                raise ValueError("vault hits a cave")
+            L.set(xx, yy, ".")
+    a, b = L.pair()
+    L.set(px + 1, fy - 4, a)
+    L.set(vx0 + 1, vf - 1, b)
+    for xx in range(vx0 + 3, vx1):
+        L.set(xx, vf - 1, "$")
+        if (xx - vx0) % 2 == 1:
+            L.set(xx, vf - 3, "$")
+    L.set(vx1 - 1, vf - 3, L.char("treasure %s" % r.choice(SPECIALS[:3] if L.stage < 5 else SPECIALS[1:])))
+    L.set(vx0 + 2, vf - 3, L.char("power %s" % r.choice(POWERS)))
+    L.set((vx0 + vx1) // 2, vf - 4, L.char("light %s 6" % LIGHT.get(L.theme, "yellow")))
+    ep = EPISODES[L.ep]
+    guards = [k for k in ep["ground"] if k not in ep["push"] and k not in NO_GUARD]
+    if L.stage >= 3 and guards and r.random() < 0.6:
+        L.set(vx1 - 3, vf - 1, L.char("enemy %s" % r.choice(guards)))
+    note_air(L, x + 2, x + w - 2, max(top + 1, fy - 8), fy - 5)
+    ceiling_of(L, x, x + w, top)
+    if not L.teleport_sign:
+        L.signs.append((x + 1, fy - 1, "teleport"))
+        L.teleport_sign = True
+    return w, fy
+
+
+def sec_gate(L, x, fy):
+    """A lever puzzle. Either a wall across the way that a lever on a high shelf opens (platforms up to it), or a pit
+    too wide to jump whose bridge appears when the lever on the far side is shot."""
+    r = L.rng
+    g = L.group()
+    if r.random() < 0.5:
+        w = 16   # (the wall far enough from the shelf that a jump off it does not land in the gate)
+        top = L.sky_top(fy) if L.outdoor else fy - 11
+        L.air(x, x + w, top, fy)
+        hi = fy - 7
+        ladder(L, x, x + 6, fy, hi)
+        L.fill(x + 5, x + 9, hi, hi + 1)
+        L.set(x + 7, hi - 1, L.char("switch %s" % g))
+        L.place(x + 6, hi - 1, "$"), L.place(x + 8, hi - 1, "$")
+        walkable(L, x, x + w, fy), walkable(L, x + 5, x + 9, hi)
+        L.gates.append((x + w - 2, fy, L.char("toggle %s solid" % g)))
+        L.place(x + 11, fy - 3, "*")
+        note_air(L, x + 10, x + w - 3, max(top + 1, fy - 8), fy - 3)
+    else:
+        gap = r.choice([6, 7])
+        a, b = 4, 5
+        w = a + gap + b
+        top = L.sky_top(fy)
+        L.air(x, x + w, top, fy)
+        pool(L, x + a, x + a + gap, fy)
+        t = L.char("toggle %s empty" % g)
+        for xx in range(x + a, x + a + gap):
+            L.set(xx, fy, t)
+        for xx in range(x + a + 1, x + a + gap, 2):
+            L.place(xx, fy - 2, "$")
+        L.set(x + a + gap + 2, fy - 1, L.char("switch %s" % g))
+        walkable(L, x, x + a, fy), walkable(L, x + a + gap, x + w, fy)
+        L.place(x + w - 2, fy - 3, "*")
+        note_air(L, x + 1, x + w - 1, max(top + 1, fy - 7), fy - 4)
+    ceiling_of(L, x, x + w, top)
+    if not L.switch_sign:
+        L.signs.append((x + 1, fy - 1, "switch"))
+        L.switch_sign = True
+    return w, fy
+
+
+def sec_crusher(L, x, fy):
+    """A low hall with crushers slamming down from its ceiling (outdoors under a gantry): count the beat, then dash.
+    The treasure right under a crusher is bait."""
+    r = L.rng
+    n = r.choice([2, 3]) if L.stage > 2 else 2
+    w = 4 * n + 5
+    if L.outdoor:
+        L.air(x, x + w, L.sky_top(fy), fy)
+        L.fill(x + 1, x + w - 1, fy - 6, fy - 5)
+    else:
+        L.air(x, x + w, fy - 5, fy)
+    period = r.choice([2.6, 2.8, 3.0, 3.2])
+    for k in range(n):
+        cx = x + 3 + 4 * k
+        L.set(cx, fy - 5, L.char("crusher 4 %.1f %.1f" % (period, k * period / n)))
+        L.place(cx, fy - 1, "$")
+        L.place(cx + 2, fy - 2, "$")
+    walkable(L, x, x + w, fy)
+    L.place(x + w - 2, fy - 2, "*")
+    if not L.crusher_sign:
+        L.signs.append((x + 1, fy - 1, "crusher"))
+        L.crusher_sign = True
+    return w, fy
+
+
 SECTION_FN = {"flat": sec_flat, "poolgap": sec_poolgap, "pillars": sec_pillars, "climb": sec_climb, "drop": sec_drop,
               "updraft": sec_updraft, "mover": sec_mover, "crumble": sec_crumble, "spring": sec_spring,
-              "spikes": sec_spikes, "windrun": sec_windrun, "conveyor": sec_conveyor, "laser": sec_laser}
+              "spikes": sec_spikes, "windrun": sec_windrun, "conveyor": sec_conveyor, "laser": sec_laser,
+              "vault": sec_vault, "gate": sec_gate, "crusher": sec_crusher}
 
 
 # ------------------------------------------------------------------------------------------------ the extras
 
-def door_wall(L, x, fy, colour):
-    """A wall across the way at column x with a door (3 cells) on the floor. Outdoors it reaches the top of the map
-    and is terrain B, which the sky clearing in write() leaves standing."""
-    top = L.top if L.outdoor else fy - 10
+def door_wall(L, x, fy, ch):
+    """A wall across the way at column x with a door (3 cells of `ch`: d, D or a lever group's toggle) on the floor.
+    Outdoors it reaches the top of the map and is terrain B, which the sky clearing in write() leaves standing."""
+    top = L.top if L.outdoor else fy - 12
     for y in range(top, fy - 3):
         if L.outdoor:
             L.set(x, y, "%")
-        elif L.g[y][x] in (" ", "."):
+        elif L.g[y][x] not in ("#", "%"):
             L.set(x, y, "#")
     for y in range(fy - 3, fy):
-        L.set(x, y, "d" if colour == "blue" else "D")
+        L.set(x, y, ch)
 
 
 def key_loft(L, x0, x1, fy, colour):
@@ -493,10 +678,10 @@ def secret_room(L, x, fy, extra=None):
     for y in (fy - 2, fy - 1):
         L.set(x, y, "X"), L.set(x + 5, y, "X")
         for xx in range(x + 1, x + 5):
-            L.set(xx, y, "?" if y == fy - 2 else L.air_ch)
+            L.set(xx, y, "?" if y == fy - 2 else ".")
     for xx in range(x + 1, x + 4):
         L.set(xx, fy - 1, "$")
-    L.set(x + 4, fy - 1, extra if extra else "H")
+    L.set(x + 4, fy - 1, extra if extra else secret_extra(L))
     return True
 
 
@@ -512,10 +697,12 @@ def populate(L, last_room_x):
     r = L.rng
     ep = EPISODES[L.ep]
     s = L.stage
-    floors = [(x, y) for (x, y) in L.floors if L.free(x, y) and L.g[y + 1][x] in "#%_" and 6 < x < last_room_x]
+    signs = {(x, y) for (x, y, _) in L.signs}   # (their cells stay free)
+    floors = [(x, y) for (x, y) in L.floors if L.free(x, y) and L.g[y + 1][x] in "#%_" and 6 < x < last_room_x
+              and (x, y) not in signs]
     r.shuffle(floors)
-    n_ground = 8 + 2 * s
-    n_air = (3 + s) if ep["air"] else 0
+    n_ground = 9 + 2 * s
+    n_air = (4 + s) if ep["air"] else 0
     placed = set()
     def ok(x, y):
         return all(abs(x - px) > 3 or abs(y - py) > 2 for (px, py) in placed)
@@ -565,8 +752,8 @@ def populate(L, last_room_x):
                 break
     # health and ammo along the way
     for i, (x, y) in enumerate(sorted(floors)):
-        if L.free(x, y) and i % 45 == 22:
-            L.set(x, y, "+" if i % 90 == 22 else "&")
+        if L.free(x, y) and i % 32 == 16:
+            L.set(x, y, "+" if i % 64 == 16 else "H" if i % 192 == 48 else "&")
 
 
 def build(ident, ep, stage, theme, seed, secret=False, force=None):
@@ -580,13 +767,19 @@ def build(ident, ep, stage, theme, seed, secret=False, force=None):
     x += 8
     weights = SECTIONS[ep]
     names = list(weights)
-    n_rooms = 12 + stage + (2 if secret else 0)
+    n_rooms = 14 + stage + (2 if secret else 0)
     plan = list(force) if force else []
     for i in range(0 if force else n_rooms):
         k = rng.choices(names, [weights[n] for n in names])[0]
         if plan and plan[-1] == k and k not in ("flat", "poolgap"):
             k = "flat"
         plan.append(k)
+    # the puzzles: a teleporter vault in every level, lever puzzles from stage 2, more of both later on
+    if not force:
+        puzzles = ["vault"] + ["gate"] * (stage >= 2 or secret) + ["vault"] * (stage >= 5 or secret) + \
+            ["gate"] * (stage >= 6 or secret)
+        for k in puzzles:
+            plan.insert(rng.randint(2, len(plan) - 2), k)
     # keep the floor within a band: climbs and drops balance
     level_y = fy
     rooms = []
@@ -597,6 +790,8 @@ def build(ident, ep, stage, theme, seed, secret=False, force=None):
             k = "drop"
         if not force and k == "drop" and level_y > 150 + 30:
             k = "climb"
+        if x > 340:
+            break   # (maps are at most 400 wide)
         w, nfy = SECTION_FN[k](L, x, level_y)
         rooms.append((k, x, x + w, level_y, nfy))
         if k in ("flat", "conveyor", "laser", "windrun"):
@@ -613,36 +808,58 @@ def build(ident, ep, stage, theme, seed, secret=False, force=None):
     exit_x = x + 6
     last_room_x = x
     ceiling_of(L, x, x + 10, top)
-    # keys and doors: a blue key from stage 2 (gold too from 5), loft before the door
-    if stage >= 2 and len(flat_spans) >= 2:
-        k0 = flat_spans[0]
-        door_room = rooms[-1]
-        if key_loft(L, k0[0] + 1, k0[1] - 1, k0[2], "blue"):
-            door_wall(L, door_room[1] + 1, door_room[3], "blue")
-    # a secret: a hollow block on the first flat stretch where it fits
+    # the lever walls
+    for (gx, gfy, ch) in L.gates:
+        door_wall(L, gx, gfy, ch)
+    # keys and doors: a blue key from stage 2, a gold one too from 5; each on a loft before its door, the door in a
+    # plain room further on (the gold door before the blue one)
+    used = 0
+    for colour, ch, at in (("blue", "d", -1), ("gold", "D", -2)):
+        if stage < (2 if colour == "blue" else 5) or len(flat_spans) < used + 2:
+            continue
+        k0 = flat_spans[used]
+        doors = [rm for rm in rooms if rm[0] in DOOR_ROOMS and rm[1] > k0[1] + 4]
+        if len(doors) < -at:
+            continue
+        door_room = doors[at]
+        if key_loft(L, k0[0] + 1, k0[1] - 1, k0[2], colour):
+            door_wall(L, door_room[1] + 1, door_room[3], ch)
+            used += 1
+    # secrets: hollow blocks on two flat stretches where they fit (the warp to the secret level in the first)
     extra = L.char("warp e%ds" % ep) if ident in ("e1l4", "e2l3", "e3l5", "e4l4") else None
+    found = 0
     for (fx0, fx1, ffy) in flat_spans[::-1]:
-        if any(secret_room(L, xx, ffy, extra) for xx in range(fx0 + 1, fx1 - 7)):
-            break
-    # crystal galleries: a ladder up to a ledge over some flat stretches (not the one with the key loft)
-    for (fx0, fx1, ffy) in flat_spans[1:]:
-        if rng.random() < 0.55 and fx1 - fx0 >= 10:
+        if found < 2 and any(secret_room(L, xx, ffy, extra if found == 0 else None) for xx in range(fx0 + 1, fx1 - 7)):
+            found += 1
+    # crystal galleries: a ladder up to a ledge over most flat stretches (not the ones with key lofts)
+    for (fx0, fx1, ffy) in flat_spans[used:]:
+        if rng.random() < 0.75 and fx1 - fx0 >= 10:
             crystal_loft(L, fx0 + 1, fx1 - 1, ffy)
     if ident in WEAPONS:
         sp = [(xx, yy) for (xx, yy) in L.floors if L.free(xx, yy) and 10 < xx < 60]
         if sp:
             xx, yy = sp[len(sp) // 2]
             L.set(xx, yy, L.char("weapon %s" % WEAPONS[ident]))
+            if WEAPONS[ident] in NEW_WEAPONS:
+                for sx in (xx - 2, xx + 2, xx - 3, xx + 3, xx - 4, xx + 4, xx - 1, xx + 1, xx - 5, xx + 5, xx - 6, xx + 6):
+                    if L.free(sx, yy) and L.g[yy + 1][sx] in "#%-":
+                        L.signs.append((sx, yy, "weapon"))
+                        break
     if ident == "e1l1":
         for k, key in enumerate(("run", "jump", "shoot", "crystal")):
             L.signs.append((4 + 2 * k, 149, key))
         L.signs.append((exit_x - 3, level_y - 1, "exit"))
     populate(L, last_room_x)
-    # every level has 12+ crystals: top up on floors
+    # a sign with a word from the locals
+    spots = [(xx, yy) for (xx, yy) in L.floors if L.free(xx, yy) and 20 < xx < last_room_x - 10]
+    if spots and ident != "e1l1":
+        sx, sy = rng.choice(spots)
+        L.signs.append((sx, sy, "f%d" % rng.randint(1, FLAVOUR)))
+    # every level has 15+ crystals: top up on floors
     count = sum(row.count("*") for row in L.g)
     spots = [(xx, yy) for (xx, yy) in L.floors if L.free(xx, yy) and L.free(xx, yy - 1)]
     rng.shuffle(spots)
-    while count < 12 + stage and spots:
+    while count < 15 + stage and spots:
         xx, yy = spots.pop()
         L.set(xx, yy - 1, "*")
         count += 1
@@ -675,8 +892,11 @@ def write(L, header, lore=None):
     for (sx, sy, key) in L.signs:
         yy = sy - y0
         if 0 < yy < len(rows) and rows[yy][sx] in " .":
-            k = "sign.%s.%s" % (L.id, key) if key not in ("updraft", "wind", "spring", "laser") else "sign.common.%s" % key
-            if k in signs.values() and key in ("updraft", "wind", "spring", "laser"):
+            common = ("updraft", "wind", "spring", "laser", "switch", "teleport", "crusher")
+            k = "sign.%s.%s" % (L.id, key) if key not in common else "sign.common.%s" % key
+            if key[0] == "f" and key[1:].isdigit():
+                k = "sign.e%d.%s" % (L.ep, key)
+            if k in signs.values() and key in common:
                 continue
             c = L.char("sign %s" % k)
             rows[yy][sx] = c

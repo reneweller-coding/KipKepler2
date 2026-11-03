@@ -743,6 +743,47 @@ def s_shoot_seeker():
     return tail(mix(*parts), rt=0.2, wet=0.12, seed=62)
 
 
+# --- part 2's weapons
+
+@sound(-22, fade=0.08)
+def s_shoot_gale():
+    """A gust: a whoosh sweeping down with a soft thump of the fan."""
+    d = 0.42
+    whoosh = svf(noise(d, 801), expseg(3200, 600, d, 0.7), q=1.2, mode="bp") * adsr(d, 0.03, 0.15, 0.6, 0.2)
+    thump = sine(glide(150, 70, d, 0.04)) * decay(d, 0.05) * 0.6
+    flutter = (0.7 + 0.3 * np.sin(2 * np.pi * 34 * tt(d))) * lp(noise(d, 802), 900) * decay(d, 0.12) * 0.5
+    return tail(whoosh + thump + flutter, rt=0.25, wet=0.15, seed=81)
+
+
+@sound(-21, fade=0.08)
+def s_shoot_harpoon():
+    """A spring-loaded clunk and the line twanging out after the harpoon."""
+    d = 0.5
+    clunk = bp(noise(d, 811), 200, 1800) * decay(d, 0.015) * 0.8 + sine(glide(220, 90, d, 0.02)) * decay(d, 0.03) * 0.6
+    twang = bell(330, d, ratios=(1, 2.0, 3.0, 4.1), amps=(0.5, 0.3, 0.18, 0.1), decays=(0.25, 0.18, 0.12, 0.08)) * 0.6
+    zip_ = svf(noise(d, 812), expseg(1500, 5000, d, 0.5), q=3, mode="bp") * decay(d, 0.12, attack=0.01) * 0.3
+    return tail(mix(clunk + zip_, at(twang, 0.02)), rt=0.25, wet=0.15, seed=82)
+
+
+@sound(-27, fade=0.03)
+def s_shoot_sandblaster():
+    """A short hiss of sand and the grit of the grains."""
+    d = 0.14
+    hiss = bp(noise(d, 821), 1800, 9000) * adsr(d, 0.005, 0.03, 0.6, 0.06)
+    grit = hp(noise(d, 822), 4000) * (noise(d, 823) > 0.8) * 0.6 * decay(d, 0.08)
+    return hiss + grit
+
+
+@sound(-22, fade=0.06)
+def s_shoot_parrot():
+    """A tinny squawk and a little whirr of rotors."""
+    d = 0.32
+    squawk = fm(expseg(900, 1700, d, 0.5), 1.5, 2.2, d) * adsr(d, 0.01, 0.06, 0.5, 0.1) * 0.6
+    squawk2 = at(fm(expseg(1600, 800, 0.12, 0.5), 1.5, 2.5, 0.12) * adsr(0.12, 0.01, 0.03, 0.5, 0.05) * 0.5, 0.14)
+    whirr = bp(saw(expseg(180, 260, d, 0.5)), 600, 3000) * decay(d, 0.2) * 0.2
+    return tail(mix(squawk + whirr, squawk2), rt=0.2, wet=0.12, seed=83)
+
+
 @sound(-23, fade=0.04)
 def s_weapon_switch():
     c1 = bp(noise(0.03, 631), 1500, 6000) * decay(0.03, 0.003)

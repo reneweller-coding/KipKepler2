@@ -36,3 +36,11 @@ anim weapon_arc 8 loop 116 117 118 119 120 121
 anim weapon_seeker 8 loop 122 123 124 125 126 127
 # lore: logbook page: holo datapad, the Beacon glyph floats above it
 anim lore 8 loop 128 129 130 131 132 133 134 135
+# weapon_gale: part 2
+anim weapon_gale 8 loop 136 137 138 139 140 141
+# weapon_harpoon: part 2
+anim weapon_harpoon 8 loop 142 143 144 145 146 147
+# weapon_sandblaster: part 2
+anim weapon_sandblaster 8 loop 148 149 150 151 152 153
+# weapon_parrot: part 2
+anim weapon_parrot 8 loop 154 155 156 157 158 159
