@@ -31,9 +31,9 @@ and sounds come from the game's own generators in `tools/`.
 
 ## Download
 
-**[KipKepler2-1.1.0-windows-x64.zip](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.1.0/KipKepler2-1.1.0-windows-x64.zip)**
+**[KipKepler2-1.2.0-windows-x64.zip](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.2.0/KipKepler2-1.2.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `KipKepler2.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.1.0/KipKepler2-1.1.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/KipKepler2/releases/download/v1.2.0/KipKepler2-1.2.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included (add `KipKepler2` to Steam as a non-Steam
 game). Both carry the player's readme (`README.txt`), the credits and the licence. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/kip-kepler-2)**.
