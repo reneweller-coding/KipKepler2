@@ -3,6 +3,8 @@
 <p align="center">
 <a href="https://reneweller-coding.itch.io/kip-kepler-2"><b>itch.io</b></a> ·
 <a href="https://github.com/reneweller-coding/KipKepler2/releases/latest"><b>Download</b></a> ·
+<a href="https://youtu.be/DSMX1HMJPiA"><b>Trailer</b></a> ·
+<a href="https://youtu.be/CF1AMYH2f18">Gameplay video</a> ·
 <a href="LICENSE">AGPL-3.0</a>
 </p>
 
@@ -40,6 +42,13 @@ game). Both carry the player's readme (`README.txt`), the credits and the licenc
 
 Requirements: a graphics card with OpenGL 3.3; a gamepad or the keyboard. The program is not code-signed: Windows'
 SmartScreen may warn once ("More info", "Run anyway").
+
+## Videos
+
+| | |
+|:---:|:---:|
+| [![Trailer](https://img.youtube.com/vi/DSMX1HMJPiA/maxresdefault.jpg)](https://youtu.be/DSMX1HMJPiA) | [![Gameplay video](https://img.youtube.com/vi/CF1AMYH2f18/maxresdefault.jpg)](https://youtu.be/CF1AMYH2f18) |
+| The trailer (one minute) | Gameplay (several minutes, the game's autopilot at the controls) |
 
 ## Pictures
 
